@@ -47,3 +47,4 @@ node_modules/
 # Backup files
 *-backup.*
 *.bak
+static/upload/*.exe
