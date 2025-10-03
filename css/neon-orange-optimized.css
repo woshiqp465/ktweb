@@ -1,0 +1,956 @@
+/*
+ * ===================================================================
+ * 橙色霓虹毛玻璃设计 - 性能优化版
+ * ===================================================================
+ *
+ * 设计理念: 简洁、流畅、橙色霓虹为主
+ * 性能优先: 移除复杂动画,只保留必要的交互反馈
+ * ===================================================================
+ */
+
+:root {
+    /* === 橙色霓虹配色系统 === */
+    --neon-orange: #ff6600;           /* 主橙色 */
+    --neon-orange-bright: #ff8833;    /* 亮橙色 */
+    --neon-orange-deep: #ff4400;      /* 深橙色 */
+    --neon-yellow: #ffaa00;           /* 黄橙色 */
+    --neon-red: #ff3300;              /* 红橙色 */
+
+    /* 辅助色 */
+    --accent-blue: #0099ff;           /* 冷色对比 */
+    --accent-purple: #9966ff;         /* 紫色点缀 */
+
+    /* === 背景色系 === */
+    --bg-dark: #0a0a0a;               /* 纯黑背景 */
+    --bg-card: #1a1a1a;               /* 卡片背景 */
+    --bg-elevated: #222222;           /* 悬浮背景 */
+
+    /* === 文字颜色 === */
+    --text-primary: #ffffff;          /* 纯白 */
+    --text-secondary: #f5f5f5;        /* 浅灰 */
+    --text-muted: #cccccc;            /* 中灰 */
+    --text-dark: #000000;             /* 黑色(用于按钮) */
+
+    /* === 毛玻璃 === */
+    --glass: rgba(255, 255, 255, 0.08);
+    --glass-border: rgba(255, 102, 0, 0.3);
+
+    /* === 阴影 === */
+    --shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+    --glow-orange: 0 0 20px rgba(255, 102, 0, 0.6);
+    --glow-orange-strong: 0 0 30px rgba(255, 102, 0, 0.9);
+
+    /* === 动画时长(极短,避免卡顿) === */
+    --speed: 0.2s;
+}
+
+/* ===================================
+   全局样式
+=================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: var(--bg-dark) !important;
+    color: var(--text-secondary) !important;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+/* 简单背景渐变(无动画) */
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at 30% 20%, rgba(255, 102, 0, 0.05) 0%, transparent 50%);
+    pointer-events: none;
+    z-index: 0;
+}
+
+section,
+.section-space {
+    background: transparent !important;
+    position: relative;
+    z-index: 1;
+}
+
+/* ===================================
+   导航栏
+=================================== */
+
+.navbar,
+.header,
+.sticky {
+    background: rgba(10, 10, 10, 0.9) !important;
+    backdrop-filter: blur(12px) !important;
+    -webkit-backdrop-filter: blur(12px) !important;
+    border-bottom: 2px solid var(--neon-orange) !important;
+    box-shadow: var(--shadow), var(--glow-orange);
+    z-index: 1000;
+    transition: all var(--speed);
+}
+
+/* Logo */
+.brand-name,
+.brandlogo {
+    color: var(--text-primary) !important;
+    filter: drop-shadow(0 0 10px rgba(255, 102, 0, 0.8));
+}
+
+/* 导航链接 */
+.nav-menu a,
+.menu a,
+.header .menu>ul>li>a {
+    color: var(--text-secondary) !important;
+    transition: color var(--speed);
+    text-decoration: none;
+}
+
+.nav-menu a:hover,
+.menu a:hover,
+.header .menu>ul>li>a:hover {
+    color: var(--neon-orange) !important;
+}
+
+/* 下拉菜单 */
+.menu-subs,
+.header .menu>ul>li .menu-subs {
+    background: rgba(26, 26, 26, 0.95) !important;
+    backdrop-filter: blur(12px) !important;
+    border: 1px solid var(--glass-border) !important;
+    border-top: 3px solid var(--neon-orange) !important;
+    border-radius: 8px;
+    box-shadow: var(--shadow);
+}
+
+.menu-subs>ul>li>a,
+.header .menu>ul>li .menu-subs>ul>li>a {
+    color: var(--text-secondary) !important;
+    transition: all var(--speed);
+}
+
+.menu-subs>ul>li>a:hover {
+    color: var(--neon-orange) !important;
+    background: var(--glass) !important;
+}
+
+/* ===================================
+   Hero区域
+=================================== */
+
+.hero,
+.demo-3-hero,
+.demo-1-hero {
+    background: transparent !important;
+    padding: 150px 0 100px 0 !important;
+}
+
+/* Hero标题 - 橙色发光 */
+.hero h1,
+.hero-content h1,
+h1 {
+    color: var(--text-primary) !important;
+    text-shadow:
+        0 0 20px rgba(255, 102, 0, 0.8),
+        0 0 40px rgba(255, 102, 0, 0.5);
+    font-weight: 800 !important;
+}
+
+.hero h2,
+.hero h3,
+.hero p {
+    color: var(--text-secondary) !important;
+}
+
+/* ===================================
+   卡片系统 - 简洁毛玻璃
+=================================== */
+
+.feature-card,
+.sw-card,
+.blueket-card-noise,
+.pricing-card,
+.pricing-card-detail,
+.swbluketcard,
+.tech-block,
+.aboutblock,
+.cardicon-out {
+    background: var(--glass) !important;
+    backdrop-filter: blur(10px) !important;
+    -webkit-backdrop-filter: blur(10px) !important;
+    border: 1px solid var(--glass-border) !important;
+    border-radius: 12px !important;
+    box-shadow: var(--shadow) !important;
+    padding: 24px;
+    transition: all var(--speed) !important;
+}
+
+/* 卡片悬停 - 简单效果 */
+.feature-card:hover,
+.sw-card:hover,
+.blueket-card-noise:hover,
+.pricing-card:hover,
+.swbluketcard:hover {
+    border-color: var(--neon-orange) !important;
+    box-shadow: var(--shadow), var(--glow-orange) !important;
+    transform: translateY(-5px) !important;
+}
+
+.feature-card *,
+.sw-card *,
+.blueket-card-noise *,
+.pricing-card * {
+    color: var(--text-primary) !important;
+}
+
+/* ===================================
+   橙色顶边卡片
+=================================== */
+
+.sw-card.sw-cl-1 {
+    border-top: 3px solid var(--neon-orange) !important;
+}
+
+.sw-card.sw-cl-2 {
+    border-top: 3px solid var(--neon-yellow) !important;
+}
+
+.sw-card.sw-cl-3 {
+    border-top: 3px solid var(--accent-blue) !important;
+}
+
+.sw-card.sw-cl-4 {
+    border-top: 3px solid var(--accent-purple) !important;
+}
+
+.sw-card.sw-cl-1:hover {
+    box-shadow: var(--shadow), 0 -3px 20px rgba(255, 102, 0, 0.8) !important;
+}
+
+.sw-card.sw-cl-2:hover {
+    box-shadow: var(--shadow), 0 -3px 20px rgba(255, 170, 0, 0.8) !important;
+}
+
+.sw-card.sw-cl-3:hover {
+    box-shadow: var(--shadow), 0 -3px 20px rgba(0, 153, 255, 0.8) !important;
+}
+
+.sw-card.sw-cl-4:hover {
+    box-shadow: var(--shadow), 0 -3px 20px rgba(153, 102, 255, 0.8) !important;
+}
+
+/* ===================================
+   按钮系统 - 橙色主色调
+=================================== */
+
+.btn,
+.sw-btn,
+.btn-primary,
+.sw-blue-btn {
+    background: linear-gradient(135deg, var(--neon-orange) 0%, var(--neon-orange-deep) 100%) !important;
+    border: 2px solid var(--neon-orange) !important;
+    color: var(--text-dark) !important;
+    font-weight: 700 !important;
+    padding: 12px 32px;
+    border-radius: 50px;
+    text-decoration: none;
+    box-shadow: var(--glow-orange);
+    transition: all var(--speed) !important;
+    cursor: pointer;
+}
+
+.btn:hover,
+.sw-btn:hover,
+.btn-primary:hover,
+.sw-blue-btn:hover {
+    background: linear-gradient(135deg, var(--neon-orange-bright) 0%, var(--neon-orange) 100%) !important;
+    box-shadow: var(--glow-orange-strong);
+    transform: translateY(-2px);
+}
+
+/* 次级按钮 */
+.btn-secondary,
+.sw-orange-btn {
+    background: linear-gradient(135deg, var(--neon-yellow) 0%, var(--neon-orange) 100%) !important;
+    border: 2px solid var(--neon-yellow) !important;
+    color: var(--text-dark) !important;
+    box-shadow: 0 0 20px rgba(255, 170, 0, 0.6);
+}
+
+.btn-secondary:hover,
+.sw-orange-btn:hover {
+    box-shadow: 0 0 30px rgba(255, 170, 0, 0.9);
+}
+
+/* ===================================
+   标题
+=================================== */
+
+h1, h2, h3, h4, h5, h6 {
+    color: var(--text-primary) !important;
+    font-weight: 700 !important;
+}
+
+h2 {
+    text-shadow: 0 0 10px rgba(255, 102, 0, 0.5);
+}
+
+.text-gradient-1,
+.text-gradient {
+    background: linear-gradient(135deg, var(--neon-orange) 0%, var(--neon-yellow) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+/* ===================================
+   价格卡片
+=================================== */
+
+.pricing-card-detail.featured,
+.pricing-card-detail.popular {
+    border: 2px solid var(--neon-orange) !important;
+    box-shadow: var(--shadow), var(--glow-orange-strong) !important;
+}
+
+.popular-badge,
+.featured-badge {
+    background: var(--neon-orange) !important;
+    color: var(--text-dark) !important;
+    font-weight: 700 !important;
+    padding: 4px 16px;
+    border-radius: 20px;
+}
+
+/* ===================================
+   输入框
+=================================== */
+
+input,
+textarea,
+select,
+.form-control,
+.form-controls {
+    background: var(--glass) !important;
+    backdrop-filter: blur(10px) !important;
+    border: 1px solid var(--glass-border) !important;
+    border-radius: 8px;
+    padding: 12px 16px;
+    color: var(--text-primary) !important;
+    transition: all var(--speed);
+}
+
+input::placeholder,
+textarea::placeholder {
+    color: var(--text-muted) !important;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+    border-color: var(--neon-orange) !important;
+    box-shadow: 0 0 0 3px rgba(255, 102, 0, 0.2) !important;
+    outline: none !important;
+}
+
+.blueketcotactform-sw,
+.form-block,
+.contact-block-sw,
+.contactpagefullform {
+    background: rgba(26, 26, 26, 0.8) !important;
+    backdrop-filter: blur(12px) !important;
+    border: 1px solid var(--glass-border) !important;
+    border-radius: 16px;
+    padding: 32px;
+}
+
+.floating-label label {
+    color: var(--text-secondary) !important;
+    background: var(--bg-card);
+    padding: 2px 8px;
+    border-radius: 4px;
+}
+
+/* ===================================
+   页脚
+=================================== */
+
+.footer,
+.footerbg1 {
+    background: rgba(10, 10, 10, 0.95) !important;
+    backdrop-filter: blur(12px) !important;
+    border-top: 2px solid var(--neon-orange) !important;
+    padding: 48px 0;
+}
+
+.footer *,
+.footer-links ul li a {
+    color: var(--text-secondary) !important;
+    transition: color var(--speed);
+}
+
+.footer a:hover,
+.footer-links ul li a:hover {
+    color: var(--neon-orange) !important;
+}
+
+/* 社交图标 */
+.footer-social-sw a,
+.bpsocial a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    background: var(--glass);
+    border: 1px solid var(--glass-border);
+    border-radius: 50%;
+    color: var(--text-primary) !important;
+    margin: 4px;
+    transition: all var(--speed);
+}
+
+.footer-social-sw a:hover,
+.bpsocial a:hover {
+    background: var(--neon-orange);
+    border-color: var(--neon-orange-bright);
+    color: var(--text-dark) !important;
+    transform: translateY(-3px);
+}
+
+/* ===================================
+   侧边栏
+=================================== */
+
+.sidebar-offcanvas,
+.offcanvas {
+    background: rgba(10, 10, 10, 0.95) !important;
+    backdrop-filter: blur(12px) !important;
+    border-left: 2px solid var(--neon-orange) !important;
+}
+
+/* ===================================
+   弹窗
+=================================== */
+
+.tooltip-overlay,
+.modal-backdrop {
+    background: rgba(0, 0, 0, 0.8) !important;
+}
+
+.tooltip-card,
+.modal-content {
+    background: rgba(26, 26, 26, 0.95) !important;
+    backdrop-filter: blur(12px) !important;
+    border: 2px solid var(--neon-orange) !important;
+    border-radius: 16px;
+    box-shadow: var(--shadow), var(--glow-orange-strong);
+}
+
+.tooltip-card *,
+.modal-content * {
+    color: var(--text-primary) !important;
+}
+
+.tooltip-button-close,
+.modal-close {
+    background: var(--glass);
+    border: 1px solid var(--glass-border);
+    border-radius: 50%;
+    color: var(--text-primary) !important;
+    width: 32px;
+    height: 32px;
+    transition: all var(--speed);
+}
+
+.tooltip-button-close:hover,
+.modal-close:hover {
+    background: var(--neon-orange);
+    color: var(--text-dark) !important;
+}
+
+/* ===================================
+   滚动条
+=================================== */
+
+::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--bg-card);
+}
+
+::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, var(--neon-orange) 0%, var(--neon-orange-deep) 100%);
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--neon-orange-bright);
+}
+
+/* ===================================
+   分割线
+=================================== */
+
+hr,
+.swhr {
+    border: none !important;
+    height: 2px !important;
+    background: linear-gradient(90deg, transparent 0%, var(--neon-orange) 50%, transparent 100%) !important;
+    margin: 32px 0;
+}
+
+/* ===================================
+   图标
+=================================== */
+
+.cardicon-out,
+.icondiv {
+    background: var(--glass) !important;
+    backdrop-filter: blur(10px) !important;
+    border: 1px solid var(--glass-border) !important;
+    border-radius: 8px;
+    padding: 16px;
+    transition: all var(--speed);
+}
+
+.cardicon-out:hover,
+.icondiv:hover {
+    border-color: var(--neon-orange);
+    box-shadow: var(--glow-orange);
+}
+
+/* ===================================
+   列表
+=================================== */
+
+.list-h-styled li {
+    color: var(--neon-orange) !important;
+    position: relative;
+    padding-left: 20px;
+}
+
+.list-h-styled li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 10px;
+    width: 6px;
+    height: 6px;
+    background: var(--neon-orange);
+    border-radius: 50%;
+}
+
+.list-h-styled li a {
+    color: var(--text-secondary) !important;
+    transition: color var(--speed);
+}
+
+.list-h-styled li a:hover {
+    color: var(--neon-orange) !important;
+}
+
+/* ===================================
+   面包屑
+=================================== */
+
+.breadcrum-area,
+.breadcrumb {
+    background: var(--glass) !important;
+    backdrop-filter: blur(10px) !important;
+    border-radius: 8px;
+    padding: 12px 20px;
+}
+
+.breadcrumb-item {
+    color: var(--text-secondary) !important;
+}
+
+.breadcrumb-item.active {
+    color: var(--neon-orange) !important;
+}
+
+/* ===================================
+   分页
+=================================== */
+
+.pagination-block .page-link {
+    background: var(--glass) !important;
+    border: 1px solid var(--glass-border) !important;
+    border-radius: 8px;
+    color: var(--text-primary) !important;
+    margin: 0 4px;
+    transition: all var(--speed);
+}
+
+.pagination-block .page-link:hover {
+    border-color: var(--neon-orange) !important;
+    box-shadow: var(--glow-orange);
+}
+
+.pagination-block .page-link.active {
+    background: var(--neon-orange) !important;
+    color: var(--text-dark) !important;
+}
+
+/* ===================================
+   Tabs
+=================================== */
+
+.sw-tabs-links .nav-tabs .nav-link {
+    background: var(--glass) !important;
+    border: 1px solid var(--glass-border) !important;
+    border-radius: 8px 8px 0 0;
+    color: var(--text-secondary) !important;
+    transition: all var(--speed);
+}
+
+.sw-tabs-links .nav-tabs .nav-link:hover {
+    color: var(--neon-orange) !important;
+}
+
+.sw-tabs-links .nav-tabs .nav-link.active {
+    background: var(--neon-orange) !important;
+    color: var(--text-dark) !important;
+    border-color: var(--neon-orange) !important;
+}
+
+/* ===================================
+   过滤器
+=================================== */
+
+.filters li {
+    background: var(--glass);
+    border: 1px solid var(--glass-border);
+    border-radius: 8px;
+    padding: 8px 20px;
+    color: var(--text-secondary) !important;
+    cursor: pointer;
+    transition: all var(--speed);
+}
+
+.filters li:hover {
+    color: var(--neon-orange) !important;
+    border-color: var(--neon-orange);
+}
+
+.filters li.active {
+    background: var(--neon-orange) !important;
+    color: var(--text-dark) !important;
+    border-color: var(--neon-orange);
+}
+
+/* ===================================
+   职业卡片
+=================================== */
+
+.carrerlinkandimg {
+    border: 2px dashed var(--glass-border) !important;
+    border-radius: 12px;
+    padding: 20px;
+    transition: all var(--speed);
+}
+
+.carrerlinkandimg:hover {
+    border-color: var(--neon-orange) !important;
+    border-style: solid;
+}
+
+/* ===================================
+   文章导航
+=================================== */
+
+.article-navigation {
+    border: 1px solid var(--glass-border) !important;
+    border-radius: 12px;
+    padding: 20px;
+    background: var(--glass);
+}
+
+/* ===================================
+   计数器
+=================================== */
+
+.counter-setdiv .odometer {
+    color: var(--neon-orange) !important;
+    font-weight: 800;
+}
+
+/* ===================================
+   图片
+=================================== */
+
+.img-client-logo-cell {
+    border: 1px solid var(--glass-border) !important;
+    border-radius: 8px;
+    padding: 12px;
+    background: var(--glass);
+    transition: all var(--speed);
+}
+
+.img-client-logo-cell:hover {
+    border-color: var(--neon-orange);
+}
+
+/* ===================================
+   轮播图
+=================================== */
+
+.owl-carousel .owl-nav button {
+    background: var(--glass) !important;
+    border: 1px solid var(--glass-border) !important;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    color: var(--text-primary) !important;
+    transition: all var(--speed);
+}
+
+.owl-carousel .owl-nav button:hover {
+    background: var(--neon-orange) !important;
+    border-color: var(--neon-orange-bright);
+    color: var(--text-dark) !important;
+}
+
+.owl-carousel .owl-dots .owl-dot span {
+    background: var(--glass-border);
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    transition: all var(--speed);
+}
+
+.owl-carousel .owl-dots .owl-dot.active span {
+    background: var(--neon-orange);
+    width: 24px;
+    border-radius: 12px;
+}
+
+/* ===================================
+   手风琴
+=================================== */
+
+.accordion-button {
+    background: var(--glass) !important;
+    border: 1px solid var(--glass-border) !important;
+    color: var(--text-primary) !important;
+    transition: all var(--speed);
+}
+
+.accordion-button:not(.collapsed) {
+    background: rgba(255, 102, 0, 0.1) !important;
+    border-color: var(--neon-orange) !important;
+}
+
+/* ===================================
+   边框
+=================================== */
+
+.bdrwor {
+    border: 1px solid var(--glass-border) !important;
+}
+
+.swbdr,
+.dashedbdr {
+    border: 1px solid var(--glass-border) !important;
+    border-radius: 8px;
+    transition: all var(--speed);
+}
+
+.swbdr:hover,
+.dashedbdr:hover {
+    border-color: var(--neon-orange) !important;
+}
+
+/* ===================================
+   联系信息
+=================================== */
+
+.contactinkediv a,
+.connectwithus a,
+.contactnumberdiv a {
+    color: var(--text-primary) !important;
+    transition: color var(--speed);
+}
+
+.contactinkediv a:hover,
+.connectwithus a:hover,
+.contactnumberdiv a:hover {
+    color: var(--neon-orange) !important;
+}
+
+.mediainfoblock a.contactlink {
+    color: var(--neon-orange) !important;
+}
+
+/* ===================================
+   技术标签
+=================================== */
+
+.techusedin-sw span {
+    color: var(--neon-orange) !important;
+}
+
+/* ===================================
+   博客
+=================================== */
+
+.latestpost {
+    border-bottom: 1px solid var(--glass-border) !important;
+    padding-bottom: 20px;
+    margin-bottom: 20px;
+}
+
+.cardtitlemain {
+    color: var(--text-primary) !important;
+    transition: color var(--speed);
+}
+
+.cardtitlemain:hover {
+    color: var(--neon-orange) !important;
+}
+
+.blog-postinfos span {
+    color: var(--text-muted) !important;
+}
+
+/* ===================================
+   侧边栏标题
+=================================== */
+
+.sidebartitle h5 {
+    color: var(--text-primary) !important;
+    border-left: 3px solid var(--neon-orange);
+    padding-left: 12px;
+}
+
+/* ===================================
+   引用
+=================================== */
+
+.quote-text {
+    color: var(--neon-orange) !important;
+    border-left: 3px solid var(--neon-orange);
+    padding-left: 16px;
+}
+
+/* ===================================
+   标签
+=================================== */
+
+.blogstags,
+.tag {
+    background: var(--glass) !important;
+    border: 1px solid var(--glass-border);
+    border-radius: 6px;
+    padding: 4px 12px;
+    color: var(--text-primary) !important;
+}
+
+/* ===================================
+   特殊背景
+=================================== */
+
+.black-bg-0,
+.bg--1,
+.darkbg2 {
+    background: var(--bg-card) !important;
+}
+
+.bkbg0,
+.bkbg1,
+.bkbg2,
+.bkbg3 {
+    background: transparent !important;
+}
+
+/* ===================================
+   文字颜色强制
+=================================== */
+
+p, span, li, a, label, td, th {
+    color: var(--text-secondary) !important;
+}
+
+strong, b {
+    color: var(--text-primary) !important;
+    font-weight: 700 !important;
+}
+
+/* ===================================
+   其他链接
+=================================== */
+
+.inline-btn,
+.sw-hover-1 a,
+.sw-hover-2 a {
+    transition: color var(--speed);
+}
+
+.sw-hover-1 a:hover,
+.sw-hover-2 a:hover {
+    color: var(--neon-orange) !important;
+}
+
+/* ===================================
+   工作标题
+=================================== */
+
+.work-title-block h2,
+.work-title-block h3,
+.work-title-block p {
+    color: var(--text-primary) !important;
+}
+
+/* ===================================
+   页码
+=================================== */
+
+.page-num {
+    background: var(--glass) !important;
+    color: var(--text-primary) !important;
+    padding: 8px 16px;
+    border-radius: 8px;
+}
+
+/* ===================================
+   响应式
+=================================== */
+
+@media (max-width: 768px) {
+    .hero,
+    .demo-3-hero {
+        padding: 100px 0 60px 0 !important;
+    }
+}
+
+/* ===================================
+   聚焦指示器
+=================================== */
+
+*:focus-visible {
+    outline: 2px solid var(--neon-orange);
+    outline-offset: 2px;
+}
+
+/* ===================================
+   减少动画(用户偏好)
+=================================== */
+
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation: none !important;
+        transition: none !important;
+    }
+}

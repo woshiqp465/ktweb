@@ -1,0 +1,697 @@
+/*!
+ * Bento Box 全站布局 CSS
+ * 对所有区域应用不规则网格布局，保留所有原始内容
+ */
+
+/* ========================================
+   全局文字颜色强制设置 - 确保所有文字可见
+   ======================================== */
+
+/* 主要文字颜色 - 深色 */
+body,
+h1, h2, h3, h4, h5, h6,
+p, span, div, li, a,
+.hero-content h1,
+.hero-content p,
+.sw-cardinfo h3,
+.sw-cardinfo p,
+.swbttitlex,
+.mediainfoblock h3,
+.mediainfoblock p,
+.linktitle,
+.pricing-column h3,
+.pricing-column p,
+.pricing-column h2,
+.pricing-column li,
+.about-conent h2,
+.about-conent p,
+.scriptheading {
+    color: #212529 !important;
+}
+
+/* 次要文字 */
+.f15,
+small,
+.text-muted,
+.countertag {
+    color: #6C757D !important;
+}
+
+/* 链接颜色 */
+a {
+    color: #0C6EFD !important;
+}
+
+a:hover {
+    color: #0B5ED7 !important;
+}
+
+/* 按钮文字 */
+.sw-btn,
+.btn {
+    color: white !important;
+}
+
+.sw-white-btn {
+    color: #212529 !important;
+}
+
+/* 导航菜单 */
+.menu-section li a,
+.header a {
+    color: #212529 !important;
+}
+
+/* ========================================
+   1. Hero 区域 - Bento Box 布局
+   ======================================== */
+
+.demo-3-hero {
+    padding: 80px 0 !important;
+    background: linear-gradient(135deg, #F8F9FA 0%, #FFFFFF 100%) !important;
+}
+
+.demo-3-hero .row {
+    display: grid !important;
+    grid-template-columns: 3fr 2fr !important;
+    gap: 24px !important;
+    align-items: stretch !important;
+}
+
+.demo-3-hero .col-lg-6:first-child {
+    grid-column: 1 !important;
+}
+
+.demo-3-hero .col-lg-6:last-child {
+    grid-column: 2 !important;
+}
+
+/* Hero 左侧主内容卡片 */
+.hero-content {
+    background: linear-gradient(135deg, #F8F9FF 0%, #FFFFFF 100%) !important;
+    border-radius: 24px !important;
+    padding: 60px !important;
+    border: 1px solid #E9ECEF !important;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05) !important;
+    transition: all 0.3s ease !important;
+    height: 100% !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: center !important;
+}
+
+.hero-content:hover {
+    transform: translateY(-4px) !important;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1) !important;
+}
+
+.hero-content h1 {
+    font-size: 48px !important;
+    font-weight: 700 !important;
+    line-height: 1.2 !important;
+    margin-bottom: 24px !important;
+}
+
+.hero-content p {
+    font-size: 18px !important;
+    line-height: 1.7 !important;
+    margin-bottom: 32px !important;
+}
+
+/* Hero 右侧图片区域 */
+.card-img-round {
+    background: white !important;
+    border-radius: 24px !important;
+    padding: 20px !important;
+    border: 1px solid #E9ECEF !important;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05) !important;
+    height: 100% !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    overflow: hidden !important;
+}
+
+.card-img-round img {
+    max-width: 100% !important;
+    height: auto !important;
+    transition: transform 0.5s ease !important;
+}
+
+.card-img-round:hover img {
+    transform: scale(1.05) !important;
+}
+
+/* Hero 底部数据卡片 - 转换为 Bento 网格 */
+.uniqpont.cardaclr {
+    display: grid !important;
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 20px !important;
+    margin-top: 40px !important;
+}
+
+.uniqpont .mediablock {
+    background: white !important;
+    border-radius: 16px !important;
+    padding: 24px !important;
+    border: 1px solid #E9ECEF !important;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04) !important;
+    transition: all 0.3s ease !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 16px !important;
+}
+
+.uniqpont .mediablock:hover {
+    transform: translateY(-4px) !important;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1) !important;
+    border-color: #0C6EFD !important;
+}
+
+/* ========================================
+   2. 核心优势区域 - Bento 不规则网格
+   ======================================== */
+
+.word-block-div .dm4 {
+    display: grid !important;
+    grid-template-columns: repeat(4, 1fr) !important;
+    grid-template-rows: auto !important;
+    gap: 24px !important;
+}
+
+/* 让第一个卡片占据 2x2 空间 */
+.word-block-div .dm4 > .col-lg-3:nth-child(1) {
+    grid-column: span 2 !important;
+    grid-row: span 2 !important;
+}
+
+/* 第二个卡片占据 2x1 */
+.word-block-div .dm4 > .col-lg-3:nth-child(2) {
+    grid-column: span 2 !important;
+    grid-row: span 1 !important;
+}
+
+/* 第三个卡片占据 1x2 */
+.word-block-div .dm4 > .col-lg-3:nth-child(3) {
+    grid-column: span 1 !important;
+    grid-row: span 2 !important;
+}
+
+/* 第四个卡片占据 1x1 */
+.word-block-div .dm4 > .col-lg-3:nth-child(4) {
+    grid-column: span 1 !important;
+    grid-row: span 1 !important;
+}
+
+.sw-card {
+    background: white !important;
+    border-radius: 20px !important;
+    padding: 32px !important;
+    border: 1px solid #E9ECEF !important;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04) !important;
+    transition: all 0.3s ease !important;
+    height: 100% !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: center !important;
+    position: relative !important;
+}
+
+/* 为大卡片添加渐变背景 */
+.word-block-div .dm4 > .col-lg-3:nth-child(1) .sw-card {
+    background: linear-gradient(135deg, #0C6EFD 0%, #0B5ED7 100%) !important;
+}
+
+.word-block-div .dm4 > .col-lg-3:nth-child(1) .sw-card h3,
+.word-block-div .dm4 > .col-lg-3:nth-child(1) .sw-card p {
+    color: white !important;
+}
+
+/* 卡片顶部装饰线 */
+.sw-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, #0C6EFD, #0B5ED7);
+    border-radius: 20px 20px 0 0;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s ease;
+}
+
+.sw-card:hover {
+    transform: translateY(-8px) !important;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.12) !important;
+    border-color: #0C6EFD !important;
+}
+
+.sw-card:hover::before {
+    transform: scaleX(1);
+}
+
+.cardicon-out {
+    background: #F8F9FA !important;
+    border-radius: 12px !important;
+    padding: 16px !important;
+    display: inline-flex !important;
+    margin-bottom: 20px !important;
+    transition: all 0.3s ease !important;
+}
+
+.sw-card:hover .cardicon-out {
+    background: #0C6EFD !important;
+    transform: scale(1.1) rotate(5deg) !important;
+}
+
+.sw-card:hover .cardicon-out img {
+    filter: brightness(0) invert(1);
+}
+
+/* ========================================
+   3. 关于我们区域 - Bento 布局
+   ======================================== */
+
+.aboutblock .row {
+    display: grid !important;
+    grid-template-columns: 2fr 1fr !important;
+    gap: 40px !important;
+    align-items: center !important;
+}
+
+.aboutblock .col-lg-8 {
+    grid-column: 1 !important;
+}
+
+.aboutblock .col-lg-2 {
+    grid-column: 2 !important;
+}
+
+.about-conent {
+    background: white !important;
+    border-radius: 20px !important;
+    padding: 40px !important;
+    border: 1px solid #E9ECEF !important;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05) !important;
+}
+
+/* 统计数字卡片 */
+.counter-setdiv {
+    background: white !important;
+    border-radius: 16px !important;
+    padding: 24px !important;
+    border: 1px solid #E9ECEF !important;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04) !important;
+    margin-bottom: 20px !important;
+    text-align: center !important;
+    transition: all 0.3s ease !important;
+}
+
+.counter-setdiv:hover {
+    transform: translateY(-4px) !important;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1) !important;
+    border-color: #0C6EFD !important;
+}
+
+.counter-setdiv p {
+    font-size: 36px !important;
+    font-weight: 700 !important;
+    color: #0C6EFD !important;
+    margin-bottom: 8px !important;
+}
+
+.counter-setdiv .countertag {
+    font-size: 14px !important;
+    color: #6C757D !important;
+}
+
+/* ========================================
+   4. 为什么选择我们 - Bento 网格
+   ======================================== */
+
+.medialist {
+    display: grid !important;
+    grid-template-columns: 1fr !important;
+    gap: 24px !important;
+}
+
+.mediablock {
+    background: white !important;
+    border-radius: 16px !important;
+    padding: 32px !important;
+    border: 1px solid #E9ECEF !important;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04) !important;
+    display: flex !important;
+    gap: 20px !important;
+    transition: all 0.3s ease !important;
+}
+
+.mediablock:hover {
+    transform: translateY(-4px) !important;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1) !important;
+    border-color: #0C6EFD !important;
+}
+
+.mediablock .icondiv {
+    background: #F8F9FA !important;
+    border-radius: 12px !important;
+    padding: 16px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    flex-shrink: 0 !important;
+    width: 64px !important;
+    height: 64px !important;
+    transition: all 0.3s ease !important;
+}
+
+.mediablock:hover .icondiv {
+    background: #0C6EFD !important;
+    transform: scale(1.1) rotate(5deg) !important;
+}
+
+.mediablock:hover .icondiv img {
+    filter: brightness(0) invert(1);
+}
+
+/* ========================================
+   5. 用户评价区域 - Bento 不规则排列
+   ======================================== */
+
+.review-slider {
+    display: grid !important;
+    grid-template-columns: repeat(3, 1fr) !important;
+    gap: 24px !important;
+}
+
+/* 让第一个评价卡片更大 */
+.review-slider > div:nth-child(1) {
+    grid-column: span 2 !important;
+    grid-row: span 1 !important;
+}
+
+.blueket-card-noise {
+    background: white !important;
+    border-radius: 20px !important;
+    padding: 32px !important;
+    border: 1px solid #E9ECEF !important;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04) !important;
+    transition: all 0.3s ease !important;
+    height: 100% !important;
+}
+
+.blueket-card-noise:hover {
+    transform: translateY(-4px) !important;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1) !important;
+    border-color: #0C6EFD !important;
+}
+
+/* ========================================
+   6. 定价区域 - 横向滚动 Bento 风格
+   ======================================== */
+
+.pricing-table-with-cta {
+    display: flex !important;
+    gap: 40px !important;
+}
+
+.pricing-table {
+    flex: 1 !important;
+    overflow-x: auto !important;
+    padding: 20px 0 !important;
+    scrollbar-width: none !important;
+}
+
+.pricing-table::-webkit-scrollbar {
+    display: none !important;
+}
+
+.pricing-table > div {
+    display: flex !important;
+    gap: 24px !important;
+    width: max-content !important;
+}
+
+.pricing-column {
+    background: white !important;
+    border-radius: 24px !important;
+    padding: 40px !important;
+    border: 2px solid #E9ECEF !important;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05) !important;
+    transition: all 0.3s ease !important;
+    width: 360px !important;
+    flex-shrink: 0 !important;
+}
+
+.pricing-column:hover {
+    transform: translateY(-8px) !important;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.12) !important;
+}
+
+/* 推荐套餐突出显示 */
+.pricing-column.gradient-2 {
+    background: linear-gradient(135deg, #F8F9FF 0%, #FFFFFF 100%) !important;
+    border-color: #0C6EFD !important;
+    border-width: 3px !important;
+    transform: scale(1.05) !important;
+}
+
+.pricing-column.gradient-2:hover {
+    transform: translateY(-8px) scale(1.08) !important;
+}
+
+.recomnd-block-sw {
+    background: #0C6EFD !important;
+    color: white !important;
+    padding: 8px 20px !important;
+    border-radius: 9999px !important;
+    font-size: 14px !important;
+    font-weight: 600 !important;
+    display: inline-block !important;
+    margin-bottom: 16px !important;
+}
+
+/* 客服卡片 */
+.customersupportblock {
+    background: white !important;
+    border-radius: 20px !important;
+    padding: 40px !important;
+    border: 1px solid #E9ECEF !important;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05) !important;
+    width: 320px !important;
+    flex-shrink: 0 !important;
+}
+
+/* ========================================
+   7. 支持的平台 - Bento 网格
+   ======================================== */
+
+.portfolio-source {
+    display: grid !important;
+    grid-template-columns: repeat(7, 1fr) !important;
+    gap: 16px !important;
+    border: none !important;
+}
+
+.port-ref-link {
+    background: white !important;
+    border-radius: 12px !important;
+    padding: 20px !important;
+    border: 1px solid #E9ECEF !important;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04) !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    gap: 12px !important;
+    transition: all 0.3s ease !important;
+}
+
+.port-ref-link:hover {
+    transform: translateY(-4px) scale(1.05) !important;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1) !important;
+    border-color: #0C6EFD !important;
+}
+
+/* 让某些平台卡片更大 */
+.port-ref-link:nth-child(1),
+.port-ref-link:nth-child(4) {
+    grid-column: span 2 !important;
+}
+
+.port-ref-link img {
+    width: 48px !important;
+    height: 48px !important;
+}
+
+.port-ref-link span {
+    font-size: 14px !important;
+    font-weight: 600 !important;
+    color: #212529 !important;
+}
+
+/* ========================================
+   8. Footer - Bento 网格布局
+   ======================================== */
+
+.footer-design-sw .row {
+    display: grid !important;
+    grid-template-columns: 2fr 3fr !important;
+    gap: 40px !important;
+}
+
+.footer-design-sw .col-lg-4 {
+    grid-column: 1 !important;
+}
+
+.footer-design-sw .col-lg-6 {
+    grid-column: 2 !important;
+}
+
+/* Footer 卡片 */
+.footer-brand-info,
+.ft-address-blocks {
+    background: rgba(255, 255, 255, 0.05) !important;
+    border-radius: 16px !important;
+    padding: 32px !important;
+    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+}
+
+/* 社交链接网格 */
+.footer-social-sw {
+    display: grid !important;
+    grid-template-columns: repeat(4, 1fr) !important;
+    gap: 12px !important;
+}
+
+.footer-social-sw li a {
+    background: rgba(255, 255, 255, 0.1) !important;
+    border-radius: 12px !important;
+    padding: 12px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    transition: all 0.3s ease !important;
+}
+
+.footer-social-sw li a:hover {
+    background: #0C6EFD !important;
+    transform: translateY(-3px) !important;
+}
+
+/* ========================================
+   响应式布局
+   ======================================== */
+
+@media (max-width: 1200px) {
+    .demo-3-hero .row {
+        grid-template-columns: 1fr !important;
+    }
+
+    .word-block-div .dm4 {
+        grid-template-columns: repeat(2, 1fr) !important;
+    }
+
+    .word-block-div .dm4 > .col-lg-3:nth-child(1),
+    .word-block-div .dm4 > .col-lg-3:nth-child(2),
+    .word-block-div .dm4 > .col-lg-3:nth-child(3),
+    .word-block-div .dm4 > .col-lg-3:nth-child(4) {
+        grid-column: span 1 !important;
+        grid-row: span 1 !important;
+    }
+
+    .portfolio-source {
+        grid-template-columns: repeat(4, 1fr) !important;
+    }
+
+    .port-ref-link:nth-child(1),
+    .port-ref-link:nth-child(4) {
+        grid-column: span 1 !important;
+    }
+}
+
+@media (max-width: 768px) {
+    .word-block-div .dm4,
+    .review-slider,
+    .portfolio-source {
+        grid-template-columns: 1fr !important;
+    }
+
+    .review-slider > div:nth-child(1) {
+        grid-column: span 1 !important;
+    }
+
+    .aboutblock .row {
+        grid-template-columns: 1fr !important;
+    }
+
+    .footer-design-sw .row {
+        grid-template-columns: 1fr !important;
+    }
+
+    .hero-content {
+        padding: 40px 24px !important;
+    }
+
+    .hero-content h1 {
+        font-size: 32px !important;
+    }
+}
+
+/* ========================================
+   按钮样式增强
+   ======================================== */
+
+.sw-btn,
+.btn {
+    border-radius: 9999px !important;
+    padding: 14px 32px !important;
+    font-weight: 600 !important;
+    transition: all 0.3s ease !important;
+    border: none !important;
+}
+
+.sw-btn:hover,
+.btn:hover {
+    transform: translateY(-2px) !important;
+    box-shadow: 0 8px 16px rgba(12, 110, 253, 0.3) !important;
+}
+
+.sw-blue-btn {
+    background: #0C6EFD !important;
+}
+
+.sw-blue-btn:hover {
+    background: #0B5ED7 !important;
+}
+
+.sw-orange-btn {
+    background: #FF6B35 !important;
+}
+
+.sw-orange-btn:hover {
+    background: #E55A2B !important;
+}
+
+/* ========================================
+   滚动条美化
+   ======================================== */
+
+::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: #F1F3F5;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #ADB5BD;
+    border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #6C757D;
+}

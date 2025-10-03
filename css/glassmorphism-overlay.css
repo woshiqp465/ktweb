@@ -1,0 +1,456 @@
+/*!
+ * 毛玻璃美化效果 - Glassmorphism Enhancement
+ * 为 KT 智能翻译网站添加现代化毛玻璃效果
+ */
+
+/* ========================================
+   1. 全局背景优化
+   ======================================== */
+
+body {
+    position: relative;
+    background: linear-gradient(135deg, #0a0d14 0%, #141822 50%, #1a1f2e 100%) !important;
+}
+
+/* 添加动态背景光晕效果 */
+body::before {
+    content: '';
+    position: fixed;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background:
+        radial-gradient(circle at 20% 30%, rgba(99, 102, 241, 0.08) 0%, transparent 50%),
+        radial-gradient(circle at 80% 70%, rgba(139, 92, 246, 0.08) 0%, transparent 50%),
+        radial-gradient(circle at 50% 50%, rgba(59, 130, 246, 0.05) 0%, transparent 70%);
+    pointer-events: none;
+    z-index: 0;
+    animation: bgFloat 20s ease-in-out infinite;
+}
+
+@keyframes bgFloat {
+    0%, 100% { transform: translate(0, 0) rotate(0deg); }
+    33% { transform: translate(2%, -2%) rotate(1deg); }
+    66% { transform: translate(-2%, 2%) rotate(-1deg); }
+}
+
+/* ========================================
+   2. 导航栏毛玻璃效果
+   ======================================== */
+
+.header {
+    background: rgba(15, 19, 28, 0.7) !important;
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.15);
+}
+
+/* ========================================
+   3. 卡片毛玻璃效果
+   ======================================== */
+
+.sw-card,
+.blueket-card-noise,
+.feature-card,
+.pricing-column {
+    background: rgba(255, 255, 255, 0.05) !important;
+    backdrop-filter: blur(16px) saturate(180%);
+    -webkit-backdrop-filter: blur(16px) saturate(180%);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow:
+        0 8px 32px rgba(0, 0, 0, 0.25),
+        inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.sw-card:hover,
+.blueket-card-noise:hover,
+.feature-card:hover {
+    background: rgba(255, 255, 255, 0.08) !important;
+    border-color: rgba(255, 255, 255, 0.15);
+    transform: translateY(-4px);
+    box-shadow:
+        0 12px 48px rgba(0, 0, 0, 0.3),
+        inset 0 1px 0 rgba(255, 255, 255, 0.15);
+}
+
+/* ========================================
+   4. 按钮毛玻璃增强
+   ======================================== */
+
+.sw-btn {
+    position: relative;
+    overflow: hidden;
+    backdrop-filter: blur(12px) saturate(180%);
+    -webkit-backdrop-filter: blur(12px) saturate(180%);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    box-shadow:
+        0 4px 16px rgba(0, 0, 0, 0.2),
+        inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+.sw-btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.15), transparent);
+    transition: left 0.5s ease;
+}
+
+.sw-btn:hover::before {
+    left: 100%;
+}
+
+.sw-btn:hover {
+    transform: translateY(-2px);
+    box-shadow:
+        0 8px 24px rgba(0, 0, 0, 0.3),
+        inset 0 1px 0 rgba(255, 255, 255, 0.15);
+}
+
+/* 蓝色按钮 */
+.sw-blue-btn {
+    background: rgba(59, 130, 246, 0.25) !important;
+    border-color: rgba(59, 130, 246, 0.3);
+}
+
+.sw-blue-btn:hover {
+    background: rgba(59, 130, 246, 0.35) !important;
+    border-color: rgba(59, 130, 246, 0.4);
+}
+
+/* 橙色按钮 */
+.sw-orange-btn {
+    background: rgba(251, 146, 60, 0.25) !important;
+    border-color: rgba(251, 146, 60, 0.3);
+}
+
+.sw-orange-btn:hover {
+    background: rgba(251, 146, 60, 0.35) !important;
+    border-color: rgba(251, 146, 60, 0.4);
+}
+
+/* 白色按钮 */
+.sw-white-btn {
+    background: rgba(255, 255, 255, 0.08) !important;
+    border-color: rgba(255, 255, 255, 0.15);
+}
+
+.sw-white-btn:hover {
+    background: rgba(255, 255, 255, 0.12) !important;
+    border-color: rgba(255, 255, 255, 0.2);
+}
+
+/* ========================================
+   5. Hero 区域优化
+   ======================================== */
+
+.demo-3-hero {
+    position: relative;
+}
+
+.demo-3-hero::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background:
+        radial-gradient(circle at 30% 20%, rgba(99, 102, 241, 0.15) 0%, transparent 50%),
+        radial-gradient(circle at 70% 80%, rgba(139, 92, 246, 0.1) 0%, transparent 50%);
+    pointer-events: none;
+}
+
+.card-img-round {
+    position: relative;
+    border-radius: 24px;
+    overflow: hidden;
+}
+
+.card-img-round::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.05) 0%, transparent 100%);
+    pointer-events: none;
+    z-index: 1;
+}
+
+/* ========================================
+   6. 定价卡片特殊效果
+   ======================================== */
+
+.pricing-column.gradient-1 {
+    background: linear-gradient(135deg, rgba(59, 130, 246, 0.15) 0%, rgba(37, 99, 235, 0.08) 100%) !important;
+}
+
+.pricing-column.gradient-2 {
+    background: linear-gradient(135deg, rgba(139, 92, 246, 0.15) 0%, rgba(124, 58, 237, 0.08) 100%) !important;
+    box-shadow:
+        0 12px 48px rgba(139, 92, 246, 0.2),
+        inset 0 1px 0 rgba(255, 255, 255, 0.15) !important;
+}
+
+.pricing-column.gradient-3 {
+    background: linear-gradient(135deg, rgba(236, 72, 153, 0.15) 0%, rgba(219, 39, 119, 0.08) 100%) !important;
+}
+
+/* ========================================
+   7. 表单输入框毛玻璃
+   ======================================== */
+
+.form-controls,
+input[type="text"],
+input[type="email"],
+textarea {
+    background: rgba(255, 255, 255, 0.05) !important;
+    backdrop-filter: blur(12px) saturate(180%);
+    -webkit-backdrop-filter: blur(12px) saturate(180%);
+    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+    color: rgba(255, 255, 255, 0.9);
+    transition: all 0.3s ease;
+}
+
+.form-controls:focus,
+input[type="text"]:focus,
+input[type="email"]:focus,
+textarea:focus {
+    background: rgba(255, 255, 255, 0.08) !important;
+    border-color: rgba(59, 130, 246, 0.5) !important;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+    outline: none;
+}
+
+.form-controls::placeholder,
+input::placeholder,
+textarea::placeholder {
+    color: rgba(255, 255, 255, 0.4);
+}
+
+/* ========================================
+   8. Footer 毛玻璃效果
+   ======================================== */
+
+.footer-design-sw {
+    background: rgba(15, 19, 28, 0.8) !important;
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* ========================================
+   9. 侧边栏毛玻璃
+   ======================================== */
+
+.sidebar-offcanvas {
+    background: rgba(15, 19, 28, 0.95) !important;
+    backdrop-filter: blur(24px) saturate(180%);
+    -webkit-backdrop-filter: blur(24px) saturate(180%);
+    border-left: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.contactblk {
+    background: rgba(255, 255, 255, 0.05) !important;
+    backdrop-filter: blur(12px) saturate(180%);
+    -webkit-backdrop-filter: blur(12px) saturate(180%);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 16px;
+    padding: 20px;
+}
+
+/* ========================================
+   10. 图标容器毛玻璃
+   ======================================== */
+
+.cardicon-out {
+    background: rgba(255, 255, 255, 0.08) !important;
+    backdrop-filter: blur(12px) saturate(180%);
+    -webkit-backdrop-filter: blur(12px) saturate(180%);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+/* ========================================
+   11. Section 背景优化
+   ======================================== */
+
+.section-space {
+    position: relative;
+}
+
+.bkbg2 {
+    background: rgba(20, 24, 34, 0.5) !important;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+}
+
+/* ========================================
+   12. 弹窗和提示框毛玻璃
+   ======================================== */
+
+.tooltip-overlay {
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+}
+
+.tooltip-card {
+    background: rgba(15, 19, 28, 0.95) !important;
+    backdrop-filter: blur(24px) saturate(180%);
+    -webkit-backdrop-filter: blur(24px) saturate(180%);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.4);
+}
+
+/* ========================================
+   13. 移动端菜单
+   ======================================== */
+
+.menu {
+    background: rgba(15, 19, 28, 0.95) !important;
+    backdrop-filter: blur(24px) saturate(180%);
+    -webkit-backdrop-filter: blur(24px) saturate(180%);
+}
+
+/* ========================================
+   14. 客服组件毛玻璃
+   ======================================== */
+
+.CustomeServiceWrapper__s8snq .item__oCnuZ {
+    background: rgba(255, 255, 255, 0.1) !important;
+    backdrop-filter: blur(12px) saturate(180%);
+    -webkit-backdrop-filter: blur(12px) saturate(180%);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    transition: all 0.3s ease;
+}
+
+.CustomeServiceWrapper__s8snq .item__oCnuZ:hover {
+    background: rgba(255, 255, 255, 0.15) !important;
+    transform: scale(1.05);
+}
+
+/* ========================================
+   15. 预加载器美化
+   ======================================== */
+
+.preloader {
+    background: rgba(10, 13, 20, 0.98) !important;
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+}
+
+/* ========================================
+   16. 滚动条美化
+   ======================================== */
+
+::-webkit-scrollbar {
+    width: 12px;
+    height: 12px;
+}
+
+::-webkit-scrollbar-track {
+    background: rgba(15, 19, 28, 0.5);
+    backdrop-filter: blur(8px);
+}
+
+::-webkit-scrollbar-thumb {
+    background: rgba(59, 130, 246, 0.3);
+    border-radius: 6px;
+    border: 2px solid rgba(15, 19, 28, 0.5);
+    backdrop-filter: blur(8px);
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: rgba(59, 130, 246, 0.5);
+}
+
+/* ========================================
+   17. 文字渐变优化
+   ======================================== */
+
+.text-gradient-1 {
+    background: linear-gradient(135deg, #60a5fa 0%, #a78bfa 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    position: relative;
+}
+
+/* ========================================
+   18. 响应式优化
+   ======================================== */
+
+@media (max-width: 768px) {
+    /* 移动端降低模糊强度以提升性能 */
+    .header,
+    .footer-design-sw,
+    .sidebar-offcanvas {
+        backdrop-filter: blur(12px) saturate(150%);
+        -webkit-backdrop-filter: blur(12px) saturate(150%);
+    }
+
+    .sw-card,
+    .blueket-card-noise,
+    .pricing-column {
+        backdrop-filter: blur(10px) saturate(150%);
+        -webkit-backdrop-filter: blur(10px) saturate(150%);
+    }
+}
+
+/* ========================================
+   19. 微光效果（可选）
+   ======================================== */
+
+@keyframes shimmer {
+    0% { background-position: -1000px 0; }
+    100% { background-position: 1000px 0; }
+}
+
+.sw-card::after,
+.pricing-column::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+        90deg,
+        transparent 0%,
+        rgba(255, 255, 255, 0.03) 50%,
+        transparent 100%
+    );
+    background-size: 1000px 100%;
+    animation: shimmer 3s infinite;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.sw-card:hover::after,
+.pricing-column:hover::after {
+    opacity: 1;
+}
+
+/* ========================================
+   20. 性能优化
+   ======================================== */
+
+/* 为使用毛玻璃效果的元素启用硬件加速 */
+.header,
+.sw-card,
+.blueket-card-noise,
+.pricing-column,
+.sw-btn,
+.footer-design-sw,
+.sidebar-offcanvas {
+    transform: translateZ(0);
+    will-change: transform;
+}

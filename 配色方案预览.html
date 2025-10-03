@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>三种梦幻配色方案预览</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: #000;
+            color: #fff;
+            padding: 40px 20px;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            text-align: center;
+            font-size: 48px;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, #fff, #aaa);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .intro {
+            text-align: center;
+            font-size: 18px;
+            color: #aaa;
+            margin-bottom: 60px;
+        }
+
+        .schemes {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 40px;
+            margin-bottom: 60px;
+        }
+
+        .scheme {
+            border-radius: 24px;
+            padding: 40px;
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.3s;
+        }
+
+        .scheme:hover {
+            transform: translateY(-10px);
+        }
+
+        .scheme::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: inherit;
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            z-index: -1;
+        }
+
+        /* 方案1: 极光梦境 */
+        .scheme-1 {
+            background: linear-gradient(135deg,
+                rgba(147, 51, 234, 0.15) 0%,
+                rgba(79, 70, 229, 0.15) 50%,
+                rgba(59, 130, 246, 0.15) 100%);
+            border: 1px solid rgba(147, 51, 234, 0.3);
+            box-shadow:
+                0 8px 32px rgba(147, 51, 234, 0.3),
+                inset 0 1px 0 rgba(255, 255, 255, 0.1);
+        }
+
+        .scheme-1 .tag {
+            background: linear-gradient(135deg, #9333ea, #4f46e5);
+            color: #fff;
+        }
+
+        .scheme-1 .color-preview {
+            background: linear-gradient(135deg, #9333ea, #4f46e5, #3b82f6);
+        }
+
+        .scheme-1 .demo-card {
+            background: rgba(147, 51, 234, 0.15);
+            border: 1px solid rgba(147, 51, 234, 0.3);
+        }
+
+        .scheme-1 .demo-btn {
+            background: linear-gradient(135deg, #9333ea, #4f46e5);
+            box-shadow: 0 0 30px rgba(147, 51, 234, 0.6);
+        }
+
+        /* 方案2: 赛博粉紫 */
+        .scheme-2 {
+            background: linear-gradient(135deg,
+                rgba(236, 72, 153, 0.15) 0%,
+                rgba(168, 85, 247, 0.15) 50%,
+                rgba(59, 130, 246, 0.15) 100%);
+            border: 1px solid rgba(236, 72, 153, 0.3);
+            box-shadow:
+                0 8px 32px rgba(236, 72, 153, 0.3),
+                inset 0 1px 0 rgba(255, 255, 255, 0.1);
+        }
+
+        .scheme-2 .tag {
+            background: linear-gradient(135deg, #ec4899, #a855f7);
+            color: #fff;
+        }
+
+        .scheme-2 .color-preview {
+            background: linear-gradient(135deg, #ec4899, #a855f7, #3b82f6);
+        }
+
+        .scheme-2 .demo-card {
+            background: rgba(236, 72, 153, 0.15);
+            border: 1px solid rgba(236, 72, 153, 0.3);
+        }
+
+        .scheme-2 .demo-btn {
+            background: linear-gradient(135deg, #ec4899, #a855f7);
+            box-shadow: 0 0 30px rgba(236, 72, 153, 0.6);
+        }
+
+        /* 方案3: 翡翠青瓷 */
+        .scheme-3 {
+            background: linear-gradient(135deg,
+                rgba(16, 185, 129, 0.15) 0%,
+                rgba(6, 182, 212, 0.15) 50%,
+                rgba(59, 130, 246, 0.15) 100%);
+            border: 1px solid rgba(16, 185, 129, 0.3);
+            box-shadow:
+                0 8px 32px rgba(16, 185, 129, 0.3),
+                inset 0 1px 0 rgba(255, 255, 255, 0.1);
+        }
+
+        .scheme-3 .tag {
+            background: linear-gradient(135deg, #10b981, #06b6d4);
+            color: #fff;
+        }
+
+        .scheme-3 .color-preview {
+            background: linear-gradient(135deg, #10b981, #06b6d4, #3b82f6);
+        }
+
+        .scheme-3 .demo-card {
+            background: rgba(16, 185, 129, 0.15);
+            border: 1px solid rgba(16, 185, 129, 0.3);
+        }
+
+        .scheme-3 .demo-btn {
+            background: linear-gradient(135deg, #10b981, #06b6d4);
+            box-shadow: 0 0 30px rgba(16, 185, 129, 0.6);
+        }
+
+        .scheme-header {
+            margin-bottom: 30px;
+        }
+
+        .tag {
+            display: inline-block;
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 16px;
+        }
+
+        .scheme h2 {
+            font-size: 32px;
+            margin-bottom: 12px;
+        }
+
+        .scheme-desc {
+            color: #ccc;
+            font-size: 16px;
+            margin-bottom: 24px;
+        }
+
+        .color-preview {
+            height: 80px;
+            border-radius: 12px;
+            margin-bottom: 24px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .features {
+            list-style: none;
+            margin-bottom: 24px;
+        }
+
+        .features li {
+            padding: 8px 0;
+            padding-left: 24px;
+            position: relative;
+        }
+
+        .features li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: #10b981;
+            font-weight: bold;
+        }
+
+        .demo-card {
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-radius: 16px;
+            padding: 24px;
+            margin-bottom: 20px;
+        }
+
+        .demo-card h4 {
+            font-size: 18px;
+            margin-bottom: 8px;
+        }
+
+        .demo-card p {
+            color: #ddd;
+            font-size: 14px;
+        }
+
+        .demo-btn {
+            display: inline-block;
+            padding: 12px 32px;
+            border-radius: 30px;
+            text-decoration: none;
+            color: #fff;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .demo-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 0 40px rgba(147, 51, 234, 0.8);
+        }
+
+        .choose-section {
+            text-align: center;
+            margin-top: 60px;
+            padding: 40px;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .choose-section h3 {
+            font-size: 28px;
+            margin-bottom: 20px;
+        }
+
+        .choose-btns {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .choose-btn {
+            padding: 14px 36px;
+            border-radius: 30px;
+            border: none;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            color: #fff;
+        }
+
+        .choose-btn-1 {
+            background: linear-gradient(135deg, #9333ea, #4f46e5);
+            box-shadow: 0 4px 20px rgba(147, 51, 234, 0.4);
+        }
+
+        .choose-btn-1:hover {
+            box-shadow: 0 6px 30px rgba(147, 51, 234, 0.6);
+            transform: translateY(-2px);
+        }
+
+        .choose-btn-2 {
+            background: linear-gradient(135deg, #ec4899, #a855f7);
+            box-shadow: 0 4px 20px rgba(236, 72, 153, 0.4);
+        }
+
+        .choose-btn-2:hover {
+            box-shadow: 0 6px 30px rgba(236, 72, 153, 0.6);
+            transform: translateY(-2px);
+        }
+
+        .choose-btn-3 {
+            background: linear-gradient(135deg, #10b981, #06b6d4);
+            box-shadow: 0 4px 20px rgba(16, 185, 129, 0.4);
+        }
+
+        .choose-btn-3:hover {
+            box-shadow: 0 6px 30px rgba(16, 185, 129, 0.6);
+            transform: translateY(-2px);
+        }
+
+        .specs {
+            margin-top: 80px;
+            padding: 40px;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .specs h3 {
+            font-size: 28px;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .specs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .spec-item {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 24px;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .spec-item h4 {
+            color: #10b981;
+            margin-bottom: 12px;
+            font-size: 18px;
+        }
+
+        .spec-item ul {
+            list-style: none;
+            color: #ccc;
+        }
+
+        .spec-item li {
+            padding: 6px 0;
+            font-size: 14px;
+        }
+
+        @media (max-width: 768px) {
+            .schemes {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎨 三种梦幻配色方案</h1>
+        <p class="intro">参考Apple Liquid Glass效果 · 超强毛玻璃 · 梦幻渐变</p>
+
+        <div class="schemes">
+            <!-- 方案1: 极光梦境 -->
+            <div class="scheme scheme-1">
+                <div class="scheme-header">
+                    <span class="tag">方案 1</span>
+                    <h2>极光梦境</h2>
+                    <p class="scheme-desc">紫色 → 靛蓝 → 天蓝 | 神秘优雅 · 科技感十足</p>
+                </div>
+
+                <div class="color-preview"></div>
+
+                <ul class="features">
+                    <li>主色: 紫罗兰 #9333ea</li>
+                    <li>辅色: 靛蓝 #4f46e5</li>
+                    <li>点缀: 天蓝 #3b82f6</li>
+                    <li>氛围: 神秘、高级、科技</li>
+                    <li>适合: 创新产品、科技公司</li>
+                </ul>
+
+                <div class="demo-card">
+                    <h4>毛玻璃卡片示例</h4>
+                    <p>15%透明度 + 20px模糊 + 紫色边框发光</p>
+                </div>
+
+                <a href="#" class="demo-btn">查看效果</a>
+            </div>
+
+            <!-- 方案2: 赛博粉紫 -->
+            <div class="scheme scheme-2">
+                <div class="scheme-header">
+                    <span class="tag">方案 2</span>
+                    <h2>赛博粉紫</h2>
+                    <p class="scheme-desc">玫红 → 紫罗兰 → 蓝色 | 活力时尚 · 赛博朋克</p>
+                </div>
+
+                <div class="color-preview"></div>
+
+                <ul class="features">
+                    <li>主色: 玫红 #ec4899</li>
+                    <li>辅色: 紫罗兰 #a855f7</li>
+                    <li>点缀: 天蓝 #3b82f6</li>
+                    <li>氛围: 活力、潮流、未来</li>
+                    <li>适合: 创意设计、年轻品牌</li>
+                </ul>
+
+                <div class="demo-card">
+                    <h4>毛玻璃卡片示例</h4>
+                    <p>15%透明度 + 20px模糊 + 粉紫边框发光</p>
+                </div>
+
+                <a href="#" class="demo-btn">查看效果</a>
+            </div>
+
+            <!-- 方案3: 翡翠青瓷 -->
+            <div class="scheme scheme-3">
+                <div class="scheme-header">
+                    <span class="tag">方案 3</span>
+                    <h2>翡翠青瓷</h2>
+                    <p class="scheme-desc">翡翠绿 → 青色 → 蓝色 | 清新自然 · 东方美学</p>
+                </div>
+
+                <div class="color-preview"></div>
+
+                <ul class="features">
+                    <li>主色: 翡翠绿 #10b981</li>
+                    <li>辅色: 青色 #06b6d4</li>
+                    <li>点缀: 天蓝 #3b82f6</li>
+                    <li>氛围: 清新、自然、和谐</li>
+                    <li>适合: 环保品牌、健康产业</li>
+                </ul>
+
+                <div class="demo-card">
+                    <h4>毛玻璃卡片示例</h4>
+                    <p>15%透明度 + 20px模糊 + 翡翠边框发光</p>
+                </div>
+
+                <a href="#" class="demo-btn">查看效果</a>
+            </div>
+        </div>
+
+        <!-- 选择按钮 -->
+        <div class="choose-section">
+            <h3>请选择您喜欢的配色方案</h3>
+            <p style="color: #aaa; margin-bottom: 24px;">点击按钮后,我会立即应用到您的网站</p>
+            <div class="choose-btns">
+                <button class="choose-btn choose-btn-1" onclick="alert('您选择了方案1: 极光梦境\n我将立即为您应用!')">
+                    选择方案 1: 极光梦境
+                </button>
+                <button class="choose-btn choose-btn-2" onclick="alert('您选择了方案2: 赛博粉紫\n我将立即为您应用!')">
+                    选择方案 2: 赛博粉紫
+                </button>
+                <button class="choose-btn choose-btn-3" onclick="alert('您选择了方案3: 翡翠青瓷\n我将立即为您应用!')">
+                    选择方案 3: 翡翠青瓷
+                </button>
+            </div>
+        </div>
+
+        <!-- 技术规格 -->
+        <div class="specs">
+            <h3>Apple级别毛玻璃技术规格</h3>
+            <div class="specs-grid">
+                <div class="spec-item">
+                    <h4>毛玻璃参数</h4>
+                    <ul>
+                        <li>透明度: 15% (rgba 0.15)</li>
+                        <li>模糊强度: 20px</li>
+                        <li>饱和度: 180%</li>
+                        <li>边框: 1px 半透明</li>
+                        <li>内高光: 顶部白色1px</li>
+                    </ul>
+                </div>
+
+                <div class="spec-item">
+                    <h4>发光效果</h4>
+                    <ul>
+                        <li>外发光: 0 8px 32px</li>
+                        <li>光晕颜色: 主色调30%透明</li>
+                        <li>悬停增强: 60%透明光晕</li>
+                        <li>按钮发光: 0 0 30px</li>
+                    </ul>
+                </div>
+
+                <div class="spec-item">
+                    <h4>性能优化</h4>
+                    <ul>
+                        <li>过渡时长: 0.3s</li>
+                        <li>缓动函数: ease</li>
+                        <li>硬件加速: translateZ(0)</li>
+                        <li>无复杂动画</li>
+                        <li>文件大小: ~60KB</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

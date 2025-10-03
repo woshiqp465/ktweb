@@ -1,0 +1,529 @@
+/*
+ * 霓虹毛玻璃风格 V2.0 - 优化版
+ * 特点：超高对比度 + 鲜艳霓虹 + 清晰文字 + 毛玻璃
+ */
+
+:root {
+    /* === 背景色系（更浅，提高对比度） === */
+    --bg-dark: #0f1419;
+    --bg-medium: #1a1f29;
+    --bg-light: #252b37;
+    --bg-card: #2a3142;
+
+    /* === 霓虹色系（更鲜艳） === */
+    --neon-cyan: #00ffff;          /* 青色霓虹 */
+    --neon-pink: #ff00ff;          /* 粉色霓虹 */
+    --neon-blue: #0088ff;          /* 蓝色霓虹 */
+    --neon-purple: #8800ff;        /* 紫色霓虹 */
+    --neon-orange: #ff6600;        /* 橙色霓虹 */
+    --neon-green: #00ff88;         /* 绿色霓虹 */
+
+    /* === 文字颜色（超高对比） === */
+    --text-primary: #ffffff;       /* 纯白 */
+    --text-secondary: #e8e8e8;     /* 浅灰 */
+    --text-muted: #b8b8b8;         /* 中灰 */
+
+    /* === 毛玻璃参数 === */
+    --glass-white: rgba(255, 255, 255, 0.15);     /* 白色毛玻璃 */
+    --glass-dark: rgba(42, 49, 66, 0.6);          /* 深色毛玻璃 */
+    --glass-border: rgba(255, 255, 255, 0.2);     /* 毛玻璃边框 */
+    --glass-highlight: rgba(255, 255, 255, 0.3);  /* 高光 */
+
+    /* === 阴影和光晕 === */
+    --shadow-neon-cyan: 0 0 20px rgba(0, 255, 255, 0.8), 0 0 40px rgba(0, 255, 255, 0.5);
+    --shadow-neon-pink: 0 0 20px rgba(255, 0, 255, 0.8), 0 0 40px rgba(255, 0, 255, 0.5);
+    --shadow-neon-blue: 0 0 20px rgba(0, 136, 255, 0.8), 0 0 40px rgba(0, 136, 255, 0.5);
+    --shadow-glass: 0 8px 32px rgba(0, 0, 0, 0.4);
+
+    /* === 渐变 === */
+    --gradient-neon: linear-gradient(135deg, var(--neon-cyan) 0%, var(--neon-pink) 100%);
+    --gradient-bg: radial-gradient(circle at top right, #1a1f29 0%, #0f1419 100%);
+}
+
+/* ===================================
+   全局样式重置
+=================================== */
+
+body {
+    background: var(--bg-dark) !important;
+    background-image: var(--gradient-bg);
+    background-attachment: fixed;
+    color: var(--text-secondary) !important;
+}
+
+/* 移除原有的深色背景 */
+section,
+.section-space {
+    background: transparent !important;
+}
+
+/* ===================================
+   导航栏 - 毛玻璃效果
+=================================== */
+
+.navbar,
+.header {
+    background: var(--glass-dark) !important;
+    backdrop-filter: blur(20px) saturate(180%) !important;
+    -webkit-backdrop-filter: blur(20px) saturate(180%) !important;
+    border-bottom: 1px solid var(--glass-border) !important;
+    box-shadow:
+        var(--shadow-glass),
+        0 1px 0 0 rgba(0, 255, 255, 0.3) inset !important;
+}
+
+/* 品牌名霓虹效果 */
+.brand-name,
+.brandlogo {
+    color: var(--text-primary) !important;
+    text-shadow:
+        0 0 10px rgba(0, 255, 255, 0.8),
+        0 0 20px rgba(0, 255, 255, 0.6),
+        0 0 30px rgba(0, 255, 255, 0.4);
+    font-weight: 700 !important;
+}
+
+/* 导航链接 */
+.nav-menu a,
+.menu a {
+    color: var(--text-secondary) !important;
+    transition: all 0.3s ease;
+}
+
+.nav-menu a:hover,
+.menu a:hover {
+    color: var(--neon-cyan) !important;
+    text-shadow: 0 0 10px rgba(0, 255, 255, 0.8);
+}
+
+/* ===================================
+   Hero 区域
+=================================== */
+
+.hero,
+.demo-3-hero {
+    background: transparent !important;
+    position: relative;
+    padding: 150px 0 100px 0 !important;
+}
+
+/* 动态霓虹背景 */
+.hero::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background:
+        radial-gradient(circle at 20% 30%, rgba(0, 255, 255, 0.15) 0%, transparent 50%),
+        radial-gradient(circle at 80% 70%, rgba(255, 0, 255, 0.15) 0%, transparent 50%);
+    animation: neonPulse 8s ease-in-out infinite;
+    pointer-events: none;
+}
+
+@keyframes neonPulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.6; }
+}
+
+/* Hero 标题 - 超强霓虹效果 */
+.hero h1,
+.hero-content h1,
+h1 {
+    color: var(--text-primary) !important;
+    text-shadow:
+        0 0 10px rgba(0, 255, 255, 1),
+        0 0 20px rgba(0, 255, 255, 0.8),
+        0 0 40px rgba(0, 255, 255, 0.6),
+        0 0 80px rgba(0, 255, 255, 0.4);
+    font-weight: 700 !important;
+}
+
+/* Hero 副标题 */
+.hero h2,
+.hero p {
+    color: var(--text-secondary) !important;
+}
+
+/* ===================================
+   毛玻璃卡片系统
+=================================== */
+
+.feature-card,
+.sw-card,
+.blueket-card-noise,
+.pricing-card,
+.pricing-card-detail {
+    background: var(--glass-white) !important;
+    backdrop-filter: blur(16px) saturate(180%) !important;
+    -webkit-backdrop-filter: blur(16px) saturate(180%) !important;
+    border: 2px solid var(--glass-border) !important;
+    border-radius: 20px !important;
+    box-shadow: var(--shadow-glass) !important;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+/* 卡片内文字 */
+.feature-card *,
+.sw-card *,
+.blueket-card-noise *,
+.pricing-card * {
+    color: var(--text-primary) !important;
+}
+
+/* 卡片悬停效果 */
+.feature-card:hover,
+.sw-card:hover,
+.blueket-card-noise:hover,
+.pricing-card:hover {
+    background: var(--glass-highlight) !important;
+    border-color: var(--neon-cyan) !important;
+    box-shadow:
+        var(--shadow-glass),
+        var(--shadow-neon-cyan),
+        0 0 60px rgba(0, 255, 255, 0.3) inset !important;
+    transform: translateY(-10px) scale(1.03) !important;
+}
+
+/* ===================================
+   功能卡片特殊霓虹边框
+=================================== */
+
+.sw-card.sw-cl-1 {
+    border-top: 4px solid var(--neon-cyan) !important;
+    box-shadow:
+        var(--shadow-glass),
+        0 -2px 20px rgba(0, 255, 255, 0.5) !important;
+}
+
+.sw-card.sw-cl-2 {
+    border-top: 4px solid var(--neon-pink) !important;
+    box-shadow:
+        var(--shadow-glass),
+        0 -2px 20px rgba(255, 0, 255, 0.5) !important;
+}
+
+.sw-card.sw-cl-3 {
+    border-top: 4px solid var(--neon-green) !important;
+    box-shadow:
+        var(--shadow-glass),
+        0 -2px 20px rgba(0, 255, 136, 0.5) !important;
+}
+
+.sw-card.sw-cl-4 {
+    border-top: 4px solid var(--neon-orange) !important;
+    box-shadow:
+        var(--shadow-glass),
+        0 -2px 20px rgba(255, 102, 0, 0.5) !important;
+}
+
+/* ===================================
+   按钮 - 超强霓虹效果
+=================================== */
+
+.btn,
+.sw-btn,
+.btn-primary,
+.sw-blue-btn {
+    background: linear-gradient(135deg, var(--neon-cyan) 0%, var(--neon-blue) 100%) !important;
+    border: 2px solid var(--neon-cyan) !important;
+    color: #000000 !important;  /* 黑色文字，最高对比度 */
+    font-weight: 700 !important;
+    text-shadow: none !important;
+    box-shadow:
+        var(--shadow-neon-cyan),
+        0 4px 15px rgba(0, 0, 0, 0.3),
+        0 0 30px rgba(0, 255, 255, 0.5) inset !important;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s ease !important;
+}
+
+/* 按钮悬停 */
+.btn:hover,
+.sw-btn:hover,
+.btn-primary:hover,
+.sw-blue-btn:hover {
+    background: linear-gradient(135deg, #00ffff 0%, #00ccff 100%) !important;
+    box-shadow:
+        0 0 30px rgba(0, 255, 255, 1),
+        0 0 60px rgba(0, 255, 255, 0.8),
+        0 4px 15px rgba(0, 0, 0, 0.3),
+        0 0 40px rgba(255, 255, 255, 0.8) inset !important;
+    transform: translateY(-3px) scale(1.05) !important;
+}
+
+/* 橙色按钮 */
+.sw-orange-btn,
+.btn-secondary {
+    background: linear-gradient(135deg, var(--neon-pink) 0%, var(--neon-orange) 100%) !important;
+    border: 2px solid var(--neon-pink) !important;
+    color: #000000 !important;
+    box-shadow:
+        var(--shadow-neon-pink),
+        0 4px 15px rgba(0, 0, 0, 0.3),
+        0 0 30px rgba(255, 0, 255, 0.5) inset !important;
+}
+
+.sw-orange-btn:hover,
+.btn-secondary:hover {
+    box-shadow:
+        0 0 30px rgba(255, 0, 255, 1),
+        0 0 60px rgba(255, 0, 255, 0.8),
+        0 0 40px rgba(255, 255, 255, 0.8) inset !important;
+}
+
+/* ===================================
+   标题文字 - 霓虹渐变
+=================================== */
+
+h2, h3, h4 {
+    color: var(--text-primary) !important;
+    text-shadow:
+        0 0 10px rgba(0, 255, 255, 0.6),
+        0 0 20px rgba(0, 255, 255, 0.4);
+}
+
+.text-gradient-1 {
+    background: var(--gradient-neon);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    filter: drop-shadow(0 0 20px rgba(0, 255, 255, 0.8));
+}
+
+/* ===================================
+   价格卡片
+=================================== */
+
+.pricing-card-detail.featured {
+    border: 3px solid var(--neon-cyan) !important;
+    box-shadow:
+        var(--shadow-glass),
+        var(--shadow-neon-cyan),
+        0 0 80px rgba(0, 255, 255, 0.4) inset !important;
+    position: relative;
+}
+
+/* 特色标签 */
+.popular-badge {
+    background: var(--gradient-neon) !important;
+    color: #000000 !important;
+    font-weight: 700 !important;
+    box-shadow: var(--shadow-neon-cyan);
+}
+
+/* ===================================
+   图标发光
+=================================== */
+
+.cardicon-out,
+.icondiv {
+    background: var(--glass-white) !important;
+    backdrop-filter: blur(10px) !important;
+    border: 2px solid var(--glass-border) !important;
+    box-shadow:
+        var(--shadow-glass),
+        0 0 20px rgba(0, 255, 255, 0.3) !important;
+}
+
+/* ===================================
+   输入框毛玻璃
+=================================== */
+
+input,
+textarea,
+.form-control,
+.form-controls {
+    background: var(--glass-white) !important;
+    backdrop-filter: blur(10px) !important;
+    border: 2px solid var(--glass-border) !important;
+    color: var(--text-primary) !important;
+    font-weight: 500 !important;
+}
+
+input::placeholder,
+textarea::placeholder {
+    color: var(--text-muted) !important;
+}
+
+input:focus,
+textarea:focus {
+    border-color: var(--neon-cyan) !important;
+    box-shadow:
+        0 0 0 4px rgba(0, 255, 255, 0.2),
+        var(--shadow-neon-cyan) !important;
+    outline: none !important;
+}
+
+/* ===================================
+   侧边栏毛玻璃
+=================================== */
+
+.sidebar-offcanvas,
+.offcanvas {
+    background: var(--glass-dark) !important;
+    backdrop-filter: blur(30px) saturate(180%) !important;
+    border-left: 2px solid var(--glass-border) !important;
+}
+
+/* ===================================
+   页脚
+=================================== */
+
+.footer {
+    background: var(--glass-dark) !important;
+    backdrop-filter: blur(20px) saturate(180%) !important;
+    border-top: 2px solid var(--glass-border) !important;
+    box-shadow: 0 -1px 0 0 rgba(0, 255, 255, 0.3) inset;
+}
+
+.footer * {
+    color: var(--text-secondary) !important;
+}
+
+.footer a:hover {
+    color: var(--neon-cyan) !important;
+    text-shadow: 0 0 10px rgba(0, 255, 255, 0.8);
+}
+
+/* ===================================
+   弹窗
+=================================== */
+
+.tooltip-overlay {
+    background: rgba(15, 20, 25, 0.9) !important;
+    backdrop-filter: blur(10px) !important;
+}
+
+.tooltip-card {
+    background: var(--glass-dark) !important;
+    backdrop-filter: blur(30px) saturate(180%) !important;
+    border: 3px solid var(--neon-cyan) !important;
+    box-shadow:
+        0 20px 60px rgba(0, 0, 0, 0.6),
+        var(--shadow-neon-cyan),
+        0 0 80px rgba(0, 255, 255, 0.3) inset !important;
+}
+
+.tooltip-card * {
+    color: var(--text-primary) !important;
+}
+
+/* ===================================
+   悬浮客服按钮
+=================================== */
+
+.CustomeServiceWrapper__s8snq {
+    background: var(--glass-white) !important;
+    backdrop-filter: blur(15px) !important;
+    border: 2px solid var(--glass-border) !important;
+    box-shadow: var(--shadow-glass) !important;
+}
+
+/* ===================================
+   滚动条美化
+=================================== */
+
+::-webkit-scrollbar {
+    width: 12px;
+    height: 12px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--bg-medium);
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--gradient-neon);
+    border-radius: 10px;
+    box-shadow: var(--shadow-neon-cyan);
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--neon-cyan);
+    box-shadow:
+        0 0 20px rgba(0, 255, 255, 1),
+        0 0 40px rgba(0, 255, 255, 0.8);
+}
+
+/* ===================================
+   霓虹分割线
+=================================== */
+
+hr,
+.swhr {
+    border: none !important;
+    height: 3px !important;
+    background: var(--gradient-neon) !important;
+    box-shadow: var(--shadow-neon-cyan) !important;
+    opacity: 0.8 !important;
+}
+
+/* ===================================
+   用户评价卡片
+=================================== */
+
+.review-slider .blueket-card-noise {
+    background: var(--glass-white) !important;
+    border: 2px solid var(--glass-border) !important;
+}
+
+/* ===================================
+   强制文字可见
+=================================== */
+
+p, span, li, a, label, td, th {
+    color: var(--text-secondary) !important;
+}
+
+strong, b {
+    color: var(--text-primary) !important;
+    font-weight: 700 !important;
+}
+
+/* 标题强制白色 */
+h1, h2, h3, h4, h5, h6 {
+    color: var(--text-primary) !important;
+}
+
+/* ===================================
+   霓虹动画效果
+=================================== */
+
+@keyframes neonGlow {
+    0%, 100% {
+        text-shadow:
+            0 0 10px rgba(0, 255, 255, 0.8),
+            0 0 20px rgba(0, 255, 255, 0.6),
+            0 0 30px rgba(0, 255, 255, 0.4);
+    }
+    50% {
+        text-shadow:
+            0 0 20px rgba(0, 255, 255, 1),
+            0 0 40px rgba(0, 255, 255, 0.8),
+            0 0 60px rgba(0, 255, 255, 0.6);
+    }
+}
+
+/* 应用到主标题 */
+h1 {
+    animation: neonGlow 3s ease-in-out infinite;
+}
+
+/* ===================================
+   响应式优化
+=================================== */
+
+@media (max-width: 768px) {
+    .navbar {
+        backdrop-filter: blur(15px) saturate(180%) !important;
+    }
+
+    .feature-card,
+    .sw-card {
+        backdrop-filter: blur(12px) saturate(180%) !important;
+    }
+}

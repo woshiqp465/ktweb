@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>科技男直男配色方案 - 一眼爱上的颜色</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: #000;
+            color: #fff;
+            padding: 40px 20px;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1600px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            text-align: center;
+            font-size: 52px;
+            margin-bottom: 16px;
+            background: linear-gradient(135deg, #00d4ff, #0084ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 800;
+        }
+
+        .subtitle {
+            text-align: center;
+            font-size: 20px;
+            color: #888;
+            margin-bottom: 60px;
+        }
+
+        .schemes {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(450px, 1fr));
+            gap: 40px;
+            margin-bottom: 60px;
+        }
+
+        .scheme {
+            border-radius: 24px;
+            padding: 40px;
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.3s;
+            cursor: pointer;
+        }
+
+        .scheme:hover {
+            transform: translateY(-12px) scale(1.02);
+        }
+
+        .scheme::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: inherit;
+            backdrop-filter: blur(24px) saturate(180%);
+            -webkit-backdrop-filter: blur(24px) saturate(180%);
+            z-index: -1;
+        }
+
+        /* 方案1: 电光蓝 - Tesla风格 */
+        .scheme-1 {
+            background: linear-gradient(135deg,
+                rgba(0, 212, 255, 0.15) 0%,
+                rgba(0, 132, 255, 0.15) 100%);
+            border: 2px solid rgba(0, 212, 255, 0.4);
+            box-shadow:
+                0 12px 40px rgba(0, 212, 255, 0.3),
+                inset 0 1px 0 rgba(255, 255, 255, 0.15);
+        }
+
+        .scheme-1 .color-bar {
+            background: linear-gradient(90deg, #00d4ff, #0084ff, #0066cc);
+        }
+
+        .scheme-1 .demo-btn {
+            background: linear-gradient(135deg, #00d4ff, #0084ff);
+            box-shadow: 0 0 40px rgba(0, 212, 255, 0.8);
+        }
+
+        /* 方案2: 霓虹青 - Tron风格 */
+        .scheme-2 {
+            background: linear-gradient(135deg,
+                rgba(0, 255, 255, 0.15) 0%,
+                rgba(0, 200, 255, 0.15) 100%);
+            border: 2px solid rgba(0, 255, 255, 0.4);
+            box-shadow:
+                0 12px 40px rgba(0, 255, 255, 0.3),
+                inset 0 1px 0 rgba(255, 255, 255, 0.15);
+        }
+
+        .scheme-2 .color-bar {
+            background: linear-gradient(90deg, #00ffff, #00c8ff, #0096ff);
+        }
+
+        .scheme-2 .demo-btn {
+            background: linear-gradient(135deg, #00ffff, #00c8ff);
+            box-shadow: 0 0 40px rgba(0, 255, 255, 0.8);
+        }
+
+        /* 方案3: 钢铁灰蓝 - Iron Man风格 */
+        .scheme-3 {
+            background: linear-gradient(135deg,
+                rgba(100, 149, 237, 0.15) 0%,
+                rgba(65, 105, 225, 0.15) 50%,
+                rgba(70, 130, 180, 0.15) 100%);
+            border: 2px solid rgba(100, 149, 237, 0.4);
+            box-shadow:
+                0 12px 40px rgba(100, 149, 237, 0.3),
+                inset 0 1px 0 rgba(255, 255, 255, 0.15);
+        }
+
+        .scheme-3 .color-bar {
+            background: linear-gradient(90deg, #6495ed, #4169e1, #4682b4);
+        }
+
+        .scheme-3 .demo-btn {
+            background: linear-gradient(135deg, #6495ed, #4169e1);
+            box-shadow: 0 0 40px rgba(100, 149, 237, 0.8);
+        }
+
+        /* 方案4: 暗夜蓝紫 - Cyberpunk风格 */
+        .scheme-4 {
+            background: linear-gradient(135deg,
+                rgba(72, 118, 255, 0.15) 0%,
+                rgba(120, 81, 255, 0.15) 100%);
+            border: 2px solid rgba(72, 118, 255, 0.4);
+            box-shadow:
+                0 12px 40px rgba(72, 118, 255, 0.3),
+                inset 0 1px 0 rgba(255, 255, 255, 0.15);
+        }
+
+        .scheme-4 .color-bar {
+            background: linear-gradient(90deg, #4876ff, #7851ff, #6366f1);
+        }
+
+        .scheme-4 .demo-btn {
+            background: linear-gradient(135deg, #4876ff, #7851ff);
+            box-shadow: 0 0 40px rgba(72, 118, 255, 0.8);
+        }
+
+        /* 方案5: 深空蓝 - NASA风格 */
+        .scheme-5 {
+            background: linear-gradient(135deg,
+                rgba(30, 144, 255, 0.15) 0%,
+                rgba(0, 119, 182, 0.15) 50%,
+                rgba(25, 25, 112, 0.15) 100%);
+            border: 2px solid rgba(30, 144, 255, 0.4);
+            box-shadow:
+                0 12px 40px rgba(30, 144, 255, 0.3),
+                inset 0 1px 0 rgba(255, 255, 255, 0.15);
+        }
+
+        .scheme-5 .color-bar {
+            background: linear-gradient(90deg, #1e90ff, #0077b6, #191970);
+        }
+
+        .scheme-5 .demo-btn {
+            background: linear-gradient(135deg, #1e90ff, #0077b6);
+            box-shadow: 0 0 40px rgba(30, 144, 255, 0.8);
+        }
+
+        /* 方案6: 矩阵绿 - Matrix风格 */
+        .scheme-6 {
+            background: linear-gradient(135deg,
+                rgba(0, 255, 65, 0.15) 0%,
+                rgba(0, 200, 83, 0.15) 100%);
+            border: 2px solid rgba(0, 255, 65, 0.4);
+            box-shadow:
+                0 12px 40px rgba(0, 255, 65, 0.3),
+                inset 0 1px 0 rgba(255, 255, 255, 0.15);
+        }
+
+        .scheme-6 .color-bar {
+            background: linear-gradient(90deg, #00ff41, #00c853, #00e676);
+        }
+
+        .scheme-6 .demo-btn {
+            background: linear-gradient(135deg, #00ff41, #00c853);
+            box-shadow: 0 0 40px rgba(0, 255, 65, 0.8);
+        }
+
+        /* 方案7: 冰川蓝 - Arctic风格 */
+        .scheme-7 {
+            background: linear-gradient(135deg,
+                rgba(135, 206, 250, 0.15) 0%,
+                rgba(70, 130, 180, 0.15) 50%,
+                rgba(30, 144, 255, 0.15) 100%);
+            border: 2px solid rgba(135, 206, 250, 0.4);
+            box-shadow:
+                0 12px 40px rgba(135, 206, 250, 0.3),
+                inset 0 1px 0 rgba(255, 255, 255, 0.15);
+        }
+
+        .scheme-7 .color-bar {
+            background: linear-gradient(90deg, #87cefa, #4682b4, #1e90ff);
+        }
+
+        .scheme-7 .demo-btn {
+            background: linear-gradient(135deg, #87cefa, #4682b4);
+            box-shadow: 0 0 40px rgba(135, 206, 250, 0.8);
+        }
+
+        /* 方案8: 钛合金蓝 - Titanium风格 */
+        .scheme-8 {
+            background: linear-gradient(135deg,
+                rgba(94, 158, 214, 0.15) 0%,
+                rgba(52, 126, 184, 0.15) 100%);
+            border: 2px solid rgba(94, 158, 214, 0.4);
+            box-shadow:
+                0 12px 40px rgba(94, 158, 214, 0.3),
+                inset 0 1px 0 rgba(255, 255, 255, 0.15);
+        }
+
+        .scheme-8 .color-bar {
+            background: linear-gradient(90deg, #5e9ed6, #347eb8, #2563eb);
+        }
+
+        .scheme-8 .demo-btn {
+            background: linear-gradient(135deg, #5e9ed6, #347eb8);
+            box-shadow: 0 0 40px rgba(94, 158, 214, 0.8);
+        }
+
+        .tag {
+            display: inline-block;
+            padding: 8px 18px;
+            border-radius: 24px;
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 16px;
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            letter-spacing: 0.5px;
+        }
+
+        .scheme h2 {
+            font-size: 36px;
+            margin-bottom: 8px;
+            font-weight: 800;
+        }
+
+        .scheme-subtitle {
+            color: #aaa;
+            font-size: 15px;
+            margin-bottom: 24px;
+            font-weight: 500;
+        }
+
+        .color-bar {
+            height: 100px;
+            border-radius: 16px;
+            margin-bottom: 24px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .color-bar::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            animation: shimmer 3s infinite;
+        }
+
+        @keyframes shimmer {
+            0% { left: -100%; }
+            100% { left: 100%; }
+        }
+
+        .features {
+            list-style: none;
+            margin-bottom: 28px;
+        }
+
+        .features li {
+            padding: 10px 0;
+            padding-left: 32px;
+            position: relative;
+            font-size: 15px;
+            color: #ddd;
+        }
+
+        .features li::before {
+            content: '▸';
+            position: absolute;
+            left: 0;
+            color: #00d4ff;
+            font-weight: bold;
+            font-size: 18px;
+        }
+
+        .demo-card {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 16px;
+            padding: 24px;
+            margin-bottom: 24px;
+        }
+
+        .demo-card h4 {
+            font-size: 18px;
+            margin-bottom: 10px;
+            color: #fff;
+        }
+
+        .demo-card p {
+            color: #ccc;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .demo-btn {
+            display: inline-block;
+            padding: 14px 36px;
+            border-radius: 32px;
+            text-decoration: none;
+            color: #000;
+            font-weight: 700;
+            font-size: 15px;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .demo-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 0 60px rgba(0, 212, 255, 1) !important;
+        }
+
+        .choose-section {
+            text-align: center;
+            margin-top: 80px;
+            padding: 50px;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(16px);
+            border-radius: 28px;
+            border: 2px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .choose-section h3 {
+            font-size: 32px;
+            margin-bottom: 16px;
+            font-weight: 800;
+        }
+
+        .choose-section p {
+            color: #aaa;
+            margin-bottom: 36px;
+            font-size: 16px;
+        }
+
+        .choose-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .choose-btn {
+            padding: 16px 24px;
+            border-radius: 32px;
+            border: 2px solid;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            color: #fff;
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .choose-btn:hover {
+            transform: translateY(-4px);
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .choose-btn-1 {
+            border-color: #00d4ff;
+        }
+        .choose-btn-1:hover {
+            box-shadow: 0 8px 32px rgba(0, 212, 255, 0.6);
+        }
+
+        .choose-btn-2 {
+            border-color: #00ffff;
+        }
+        .choose-btn-2:hover {
+            box-shadow: 0 8px 32px rgba(0, 255, 255, 0.6);
+        }
+
+        .choose-btn-3 {
+            border-color: #6495ed;
+        }
+        .choose-btn-3:hover {
+            box-shadow: 0 8px 32px rgba(100, 149, 237, 0.6);
+        }
+
+        .choose-btn-4 {
+            border-color: #4876ff;
+        }
+        .choose-btn-4:hover {
+            box-shadow: 0 8px 32px rgba(72, 118, 255, 0.6);
+        }
+
+        .choose-btn-5 {
+            border-color: #1e90ff;
+        }
+        .choose-btn-5:hover {
+            box-shadow: 0 8px 32px rgba(30, 144, 255, 0.6);
+        }
+
+        .choose-btn-6 {
+            border-color: #00ff41;
+        }
+        .choose-btn-6:hover {
+            box-shadow: 0 8px 32px rgba(0, 255, 65, 0.6);
+        }
+
+        .choose-btn-7 {
+            border-color: #87cefa;
+        }
+        .choose-btn-7:hover {
+            box-shadow: 0 8px 32px rgba(135, 206, 250, 0.6);
+        }
+
+        .choose-btn-8 {
+            border-color: #5e9ed6;
+        }
+        .choose-btn-8:hover {
+            box-shadow: 0 8px 32px rgba(94, 158, 214, 0.6);
+        }
+
+        .recommend {
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            background: #ff3b30;
+            color: #fff;
+            padding: 6px 14px;
+            border-radius: 16px;
+            font-size: 12px;
+            font-weight: 700;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .inspiration {
+            margin-top: 80px;
+            padding: 50px;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 28px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .inspiration h3 {
+            font-size: 32px;
+            margin-bottom: 32px;
+            text-align: center;
+            font-weight: 800;
+        }
+
+        .inspiration-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 32px;
+        }
+
+        .inspiration-item {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 28px;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .inspiration-item h4 {
+            color: #00d4ff;
+            margin-bottom: 16px;
+            font-size: 20px;
+            font-weight: 700;
+        }
+
+        .inspiration-item p {
+            color: #aaa;
+            line-height: 1.8;
+            font-size: 15px;
+        }
+
+        @media (max-width: 768px) {
+            .schemes {
+                grid-template-columns: 1fr;
+            }
+
+            h1 {
+                font-size: 36px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🚀 科技男直男配色方案</h1>
+        <p class="subtitle">一眼爱上的颜色 · 超强毛玻璃 · 硬核科技风</p>
+
+        <div class="schemes">
+            <!-- 方案1: 电光蓝 -->
+            <div class="scheme scheme-1">
+                <span class="recommend">🔥 强烈推荐</span>
+                <div class="tag">TESLA STYLE</div>
+                <h2>电光蓝</h2>
+                <p class="scheme-subtitle">特斯拉 Cybertruck 同款 · 未来科技感</p>
+
+                <div class="color-bar"></div>
+
+                <ul class="features">
+                    <li>主色: 电光蓝 #00d4ff</li>
+                    <li>辅色: 深蓝 #0084ff</li>
+                    <li>风格: 特斯拉/极客/未来</li>
+                    <li>适合: 科技公司、智能硬件</li>
+                </ul>
+
+                <div class="demo-card">
+                    <h4>毛玻璃效果</h4>
+                    <p>15%透明度 + 24px模糊 + 180%饱和度 + 电光蓝边框发光</p>
+                </div>
+
+                <button class="demo-btn">预览效果</button>
+            </div>
+
+            <!-- 方案2: 霓虹青 -->
+            <div class="scheme scheme-2">
+                <span class="recommend">🔥 强烈推荐</span>
+                <div class="tag">TRON STYLE</div>
+                <h2>霓虹青</h2>
+                <p class="scheme-subtitle">创:战纪 Tron 同款 · 赛博朋克</p>
+
+                <div class="color-bar"></div>
+
+                <ul class="features">
+                    <li>主色: 霓虹青 #00ffff</li>
+                    <li>辅色: 深青 #00c8ff</li>
+                    <li>风格: 赛博朋克/游戏/电竞</li>
+                    <li>适合: 游戏公司、电竞品牌</li>
+                </ul>
+
+                <div class="demo-card">
+                    <h4>毛玻璃效果</h4>
+                    <p>15%透明度 + 24px模糊 + 180%饱和度 + 霓虹青边框发光</p>
+                </div>
+
+                <button class="demo-btn">预览效果</button>
+            </div>
+
+            <!-- 方案3: 钢铁灰蓝 -->
+            <div class="scheme scheme-3">
+                <div class="tag">IRON MAN STYLE</div>
+                <h2>钢铁灰蓝</h2>
+                <p class="scheme-subtitle">钢铁侠战甲 · 工业质感</p>
+
+                <div class="color-bar"></div>
+
+                <ul class="features">
+                    <li>主色: 矢车菊蓝 #6495ed</li>
+                    <li>辅色: 皇家蓝 #4169e1</li>
+                    <li>风格: 工业/机械/硬核</li>
+                    <li>适合: 制造业、工业软件</li>
+                </ul>
+
+                <div class="demo-card">
+                    <h4>毛玻璃效果</h4>
+                    <p>15%透明度 + 24px模糊 + 钢铁质感边框发光</p>
+                </div>
+
+                <button class="demo-btn">预览效果</button>
+            </div>
+
+            <!-- 方案4: 暗夜蓝紫 -->
+            <div class="scheme scheme-4">
+                <div class="tag">CYBERPUNK STYLE</div>
+                <h2>暗夜蓝紫</h2>
+                <p class="scheme-subtitle">赛博朋克2077 · 黑客美学</p>
+
+                <div class="color-bar"></div>
+
+                <ul class="features">
+                    <li>主色: 矢车菊蓝 #4876ff</li>
+                    <li>辅色: 紫罗兰 #7851ff</li>
+                    <li>风格: 黑客/暗夜/神秘</li>
+                    <li>适合: 安全公司、区块链</li>
+                </ul>
+
+                <div class="demo-card">
+                    <h4>毛玻璃效果</h4>
+                    <p>15%透明度 + 24px模糊 + 蓝紫渐变发光</p>
+                </div>
+
+                <button class="demo-btn">预览效果</button>
+            </div>
+
+            <!-- 方案5: 深空蓝 -->
+            <div class="scheme scheme-5">
+                <div class="tag">NASA STYLE</div>
+                <h2>深空蓝</h2>
+                <p class="scheme-subtitle">NASA 宇航局 · 星际探索</p>
+
+                <div class="color-bar"></div>
+
+                <ul class="features">
+                    <li>主色: 道奇蓝 #1e90ff</li>
+                    <li>辅色: 深空蓝 #0077b6</li>
+                    <li>风格: 航天/宇宙/探索</li>
+                    <li>适合: 航天、科研机构</li>
+                </ul>
+
+                <div class="demo-card">
+                    <h4>毛玻璃效果</h4>
+                    <p>15%透明度 + 24px模糊 + 深空蓝渐变</p>
+                </div>
+
+                <button class="demo-btn">预览效果</button>
+            </div>
+
+            <!-- 方案6: 矩阵绿 -->
+            <div class="scheme scheme-6">
+                <div class="tag">MATRIX STYLE</div>
+                <h2>矩阵绿</h2>
+                <p class="scheme-subtitle">黑客帝国 Matrix · 代码雨</p>
+
+                <div class="color-bar"></div>
+
+                <ul class="features">
+                    <li>主色: 矩阵绿 #00ff41</li>
+                    <li>辅色: 翠绿 #00c853</li>
+                    <li>风格: 黑客/代码/终端</li>
+                    <li>适合: 开发工具、编程教育</li>
+                </ul>
+
+                <div class="demo-card">
+                    <h4>毛玻璃效果</h4>
+                    <p>15%透明度 + 24px模糊 + 矩阵绿发光</p>
+                </div>
+
+                <button class="demo-btn">预览效果</button>
+            </div>
+
+            <!-- 方案7: 冰川蓝 -->
+            <div class="scheme scheme-7">
+                <div class="tag">ARCTIC STYLE</div>
+                <h2>冰川蓝</h2>
+                <p class="scheme-subtitle">北极冰川 · 清澈纯净</p>
+
+                <div class="color-bar"></div>
+
+                <ul class="features">
+                    <li>主色: 天蓝 #87cefa</li>
+                    <li>辅色: 钢蓝 #4682b4</li>
+                    <li>风格: 清爽/简洁/专业</li>
+                    <li>适合: SaaS产品、企业软件</li>
+                </ul>
+
+                <div class="demo-card">
+                    <h4>毛玻璃效果</h4>
+                    <p>15%透明度 + 24px模糊 + 冰川蓝发光</p>
+                </div>
+
+                <button class="demo-btn">预览效果</button>
+            </div>
+
+            <!-- 方案8: 钛合金蓝 -->
+            <div class="scheme scheme-8">
+                <div class="tag">TITANIUM STYLE</div>
+                <h2>钛合金蓝</h2>
+                <p class="scheme-subtitle">钛合金材质 · 高端质感</p>
+
+                <div class="color-bar"></div>
+
+                <ul class="features">
+                    <li>主色: 钛蓝 #5e9ed6</li>
+                    <li>辅色: 深钛蓝 #347eb8</li>
+                    <li>风格: 高端/专业/商务</li>
+                    <li>适合: 企业服务、金融科技</li>
+                </ul>
+
+                <div class="demo-card">
+                    <h4>毛玻璃效果</h4>
+                    <p>15%透明度 + 24px模糊 + 钛合金质感</p>
+                </div>
+
+                <button class="demo-btn">预览效果</button>
+            </div>
+        </div>
+
+        <!-- 选择区域 -->
+        <div class="choose-section">
+            <h3>请选择您最喜欢的配色方案</h3>
+            <p>点击按钮,我会立即为您应用到整个网站</p>
+
+            <div class="choose-grid">
+                <button class="choose-btn choose-btn-1" onclick="alert('您选择了: 电光蓝 (Tesla风格)\n我将立即为您应用!')">
+                    ⚡ 电光蓝
+                </button>
+                <button class="choose-btn choose-btn-2" onclick="alert('您选择了: 霓虹青 (Tron风格)\n我将立即为您应用!')">
+                    🎮 霓虹青
+                </button>
+                <button class="choose-btn choose-btn-3" onclick="alert('您选择了: 钢铁灰蓝 (Iron Man风格)\n我将立即为您应用!')">
+                    🤖 钢铁灰蓝
+                </button>
+                <button class="choose-btn choose-btn-4" onclick="alert('您选择了: 暗夜蓝紫 (Cyberpunk风格)\n我将立即为您应用!')">
+                    🌃 暗夜蓝紫
+                </button>
+                <button class="choose-btn choose-btn-5" onclick="alert('您选择了: 深空蓝 (NASA风格)\n我将立即为您应用!')">
+                    🚀 深空蓝
+                </button>
+                <button class="choose-btn choose-btn-6" onclick="alert('您选择了: 矩阵绿 (Matrix风格)\n我将立即为您应用!')">
+                    💻 矩阵绿
+                </button>
+                <button class="choose-btn choose-btn-7" onclick="alert('您选择了: 冰川蓝 (Arctic风格)\n我将立即为您应用!')">
+                    ❄️ 冰川蓝
+                </button>
+                <button class="choose-btn choose-btn-8" onclick="alert('您选择了: 钛合金蓝 (Titanium风格)\n我将立即为您应用!')">
+                    🔩 钛合金蓝
+                </button>
+            </div>
+        </div>
+
+        <!-- 灵感来源 -->
+        <div class="inspiration">
+            <h3>💡 设计灵感来源</h3>
+            <div class="inspiration-grid">
+                <div class="inspiration-item">
+                    <h4>Tesla Cybertruck</h4>
+                    <p>特斯拉电动皮卡的未来主义设计,采用极简的几何线条和冷峻的电光蓝配色,代表着科技与力量的结合。</p>
+                </div>
+                <div class="inspiration-item">
+                    <h4>Tron 创:战纪</h4>
+                    <p>经典科幻电影的赛博朋克美学,霓虹青色的光线在黑暗中勾勒出未来世界的轮廓,充满电子感和速度感。</p>
+                </div>
+                <div class="inspiration-item">
+                    <h4>Iron Man 战甲</h4>
+                    <p>钢铁侠的马克50战甲,采用钛合金蓝和灰蓝的配色,展现出工业质感和机械美学,代表着科技的力量。</p>
+                </div>
+                <div class="inspiration-item">
+                    <h4>Cyberpunk 2077</h4>
+                    <p>游戏中的暗夜城市,蓝紫色霓虹灯照亮雨后的街道,黑客文化与未来科技交织,充满神秘与叛逆。</p>
+                </div>
+                <div class="inspiration-item">
+                    <h4>NASA 航天局</h4>
+                    <p>美国宇航局的深空蓝配色,代表着人类对宇宙的探索精神,深邃、专业、充满未知的吸引力。</p>
+                </div>
+                <div class="inspiration-item">
+                    <h4>Matrix 黑客帝国</h4>
+                    <p>经典电影中的代码雨效果,矩阵绿色字符在黑色背景上流动,象征着数字世界和黑客文化的极致美学。</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
